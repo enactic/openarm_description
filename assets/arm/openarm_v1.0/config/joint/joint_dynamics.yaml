@@ -15,11 +15,11 @@
 # Joint-side SI units; MuJoCo tuning, including estimated armature.
 mujoco:
   joint1:
-    frictionloss: 0.1
+    frictionloss: 0.2
     damping: 1.0
     armature: 0.016
   joint2:
-    frictionloss: 0.1
+    frictionloss: 0.2
     damping: 1.0
     armature: 0.016
   joint3:
@@ -31,14 +31,14 @@ mujoco:
     damping: 0.9
     armature: 0.03
   joint5:
-    frictionloss: 0.1
+    frictionloss: 0.04
     damping: 0.9
     armature: 0.002
   joint6:
-    frictionloss: 0.1
+    frictionloss: 0.04
     damping: 0.9
     armature: 0.002
   joint7:
-    frictionloss: 0.1
+    frictionloss: 0.04
     damping: 0.9
     armature: 0.002
