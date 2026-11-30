@@ -12,9 +12,14 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# The lifter is a MISUMI LS1205-300-N ball screw (5 mm lead, 300 mm stroke)
+# driven by a DM-J4310-2EC V1.1 through a SDWA-22C-8X8 coupling.
+# effort: the coupling's 2.2 N*m maximum torque at 90% screw efficiency,
+#         2.2 * 2 * pi * 0.9 / 0.005 = 2488 N, rounded to 2500 N.
+# velocity: the motor's 200 rpm no-load speed at 24 V times the 5 mm lead.
 joint1:
   limit:
     lower: 0.0
     upper: 0.3
-    effort: 0.0
-    velocity: 0.0
+    effort: 2500.0
+    velocity: 0.016667
