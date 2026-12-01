@@ -55,27 +55,27 @@ xacro $(ros2 pkg prefix openarm_description)/share/openarm_description/urdf/open
 | `robot_preset` | `v2/default_bimanual` | Preset to generate. |
 | `emit_grasp_frame` | `false` | Add a grasp frame to each end effector. |
 | `ros2_control` | `true` | Emit the `ros2_control` section. |
-| `use_fake_hardware` | `true` | Use mock hardware instead of the real hardware interface. |
-| `fake_sensor_commands` | `false` | Enable fake sensor commands on the mock hardware. |
-| `can_interface` | `can0` [*] | Override the standalone system CAN interface. |
-| `left_can_interface` | `can1` [*] | Override the left-arm CAN interface. |
-| `right_can_interface` | `can0` [*] | Override the right-arm CAN interface. |
-| `can_fd` | `true` [*] | Override CAN FD mode; `false` selects classic CAN. |
-| `hardware_config` | `""` | Path to a hardware configuration that replaces the preset systems; see [Hardware configuration](#hardware-configuration). |
-
-[*] These are the effective defaults when neither an argument nor the preset specifies a value. The CAN arguments themselves default to an empty string (`""`), which preserves the preset settings. Priority: explicit argument → preset system setting → value shown above. They apply when `use_fake_hardware:=false`.
+| `use_fake_hardware` | `true` | Allow the preset's generic mock when no hardware file is supplied. |
+| `hardware_config` | `""` | Path to the control package's YAML file. Its `systems` replace the preset's systems. |
 
 ### Hardware configuration
 
-The built-in real OpenArm presets emit `motor_id`, the active gripper's `motor_role`, and the selected gain profile's `kp` and `kd` on each applicable control joint. Direct custom OpenArmHW presets use the same `systems.<system>.components.<component>.joint_params` lists as external profiles. Pair these URDFs with an OpenArmHW driver that reads explicit joint bindings and treats an omitted end effector type as arm-only.
+The description supplies component and joint definitions, limits, frames and nominal profiles. The control package chooses the hardware plugin, device connection, motor bindings and operating parameters. To generate a URDF for a driver, pass its configuration to the common or versioned Xacro entry:
 
-`hardware_config:=<file>` lets another package define the `ros2_control` systems of a preset. The file's `systems` replace the preset's, so it decides how joints are grouped, which plugin each system uses and which parameters it receives. `use_fake_hardware`, `fake_sensor_commands` and the built-in hardware defaults are not used, and the CAN arguments cannot be combined with it.
+```bash
+xacro "$(ros2 pkg prefix --share openarm_description)/urdf/openarm.urdf.xacro" \
+  robot_preset:=v1/default_single hardware_config:="$PWD/my_arm.yaml" > openarm.urdf
+```
+
+For the standard OpenArm driver, the V1/V2 real profiles and instructions for selecting a CAN device are in `openarm_bringup`. A direct Xacro caller migrating from `can_interface:=can3` sets the device in its driver profile. With no file, the common entry uses the preset's joint selection and a generic mock. Requesting real control with `use_fake_hardware:=false` requires a hardware file.
+
+Each plugin defines the names and meaning of its system and joint parameters. The following example illustrates a custom plugin's configuration.
 
 ```yaml
 systems:
-  MujocoSystem:
-    plugin: mujoco_ros2_control/MujocoSystemInterface   # default: mock_components/GenericSystem
-    params: {mujoco_model: /path/to/scene.xml, initial_keyframe: home}
+  lab_arm:
+    plugin: lab_hardware/ArmSystem   # default: mock_components/GenericSystem
+    params: {transport_endpoint: lab_device}
     command_interfaces: [position]                      # default: position, velocity, effort
     state_interfaces: [position, velocity, effort]      # default: position, velocity, effort
     components:
@@ -85,7 +85,7 @@ systems:
         init_pos: default                  # optional
         control_gains: default             # optional
         joint_params:                      # optional
-          can_id: [1, 2, 3, 4, 5, 6, 7]
+          channel: [1, 2, 3, 4, 5, 6, 7]
 ```
 
 | Key | Written to the URDF as |
