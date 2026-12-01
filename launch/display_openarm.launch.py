@@ -67,7 +67,7 @@ def robot_state_publisher_spawner(
     bimanual,
     ros2_control,
     use_fake_hardware,
-    fake_sensor_commands,
+    hardware_config,
     rviz_config,
 ):
     pkg_share = get_package_share_directory("openarm_description")
@@ -105,7 +105,7 @@ def robot_state_publisher_spawner(
             "emit_grasp_frame": context.perform_substitution(emit_grasp_frame),
             "ros2_control": context.perform_substitution(ros2_control),
             "use_fake_hardware": context.perform_substitution(use_fake_hardware),
-            "fake_sensor_commands": context.perform_substitution(fake_sensor_commands),
+            "hardware_config": context.perform_substitution(hardware_config),
         }
         with open(os.path.join(pkg_share, 'presets', preset_id + '.yaml')) as stream:
             preset = yaml.safe_load(stream)
@@ -194,11 +194,11 @@ def generate_launch_description():
     )
     use_fake_hardware_arg = DeclareLaunchArgument(
         "use_fake_hardware",
-        default_value="false",
+        default_value="true",
     )
-    fake_sensor_commands_arg = DeclareLaunchArgument(
-        "fake_sensor_commands",
-        default_value="false",
+    hardware_config_arg = DeclareLaunchArgument(
+        "hardware_config",
+        default_value="",
     )
 
     arm_type = LaunchConfiguration("arm_type")
@@ -210,7 +210,7 @@ def generate_launch_description():
     bimanual = LaunchConfiguration("bimanual")
     ros2_control = LaunchConfiguration("ros2_control")
     use_fake_hardware = LaunchConfiguration("use_fake_hardware")
-    fake_sensor_commands = LaunchConfiguration("fake_sensor_commands")
+    hardware_config = LaunchConfiguration("hardware_config")
 
     return LaunchDescription([
         arm_type_arg,
@@ -222,7 +222,7 @@ def generate_launch_description():
         bimanual_arg,
         ros2_control_arg,
         use_fake_hardware_arg,
-        fake_sensor_commands_arg,
+        hardware_config_arg,
         OpaqueFunction(
             function=robot_state_publisher_spawner,
             args=[
@@ -234,7 +234,7 @@ def generate_launch_description():
                 bimanual,
                 ros2_control,
                 use_fake_hardware,
-                fake_sensor_commands,
+                hardware_config,
                 rviz_config,
             ],
         ),

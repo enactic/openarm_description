@@ -13,6 +13,7 @@
 # limitations under the License.
 
 from xml.parsers.expat import ExpatError
+import yaml
 import pytest
 import xacro
 
@@ -118,10 +119,10 @@ def control_input(product='openarm_v2.0'):
         f'joint{i}': dict(kp=10+i, kd=i/10) for i in range(1, 8)}}
     spec = support.preset(arm=support.component('arm', product, 'openarm_right_'),
                           tool=support.component('end_effector', 'pinch_gripper', 'openarm_right_', connection=dict(attach_to='arm')))
-    spec['systems'] = {'fixture_system': dict(
-        plugin='openarm_hardware/OpenArmHW', params=dict(can_interface='can_test', can_fd=True),
-        components=dict(arm=dict(joints=list(data['struct/topology.yaml']['joints']), idx=list(range(7)), control_gains='default'),
-                        tool=dict(joints=['joint1'], idx=[8])))}
+    spec['systems'] = {'fixture_system': dict(components=dict(
+        arm=dict(joints=list(data['struct/topology.yaml']['joints']),
+                 idx=list(range(7)), control_gains='default'),
+        tool=dict(joints=['joint1'], idx=[8])))}
     return spec, {'arm': data, 'tool': support.pinch()}
 
 
@@ -195,9 +196,7 @@ def test_control_joints_follow_model_names_and_enabled_components():
                     selected in cfg['components'].items() for joint in selected['joints']}
         assert {joint.get('name') for joint in robot.find(
             f"ros2_control[@name='{name}']").findall('joint')} == expected
-    spec['systems']['shoulder'].update(
-        plugin='openarm_hardware/OpenArmHW', params=dict(can_interface='can_test'))
-    with pytest.raises(xacro.XacroException, match='seven arm joints'):
+    with pytest.raises(xacro.XacroException, match='Supply hardware_config'):
         support.assemble(spec, data, ros2_control=True,
                          use_fake_hardware=False)
     selection = spec['systems']['wrist']['components']
@@ -222,7 +221,7 @@ def test_control_joints_follow_model_names_and_enabled_components():
         support.assemble(spec, data, ros2_control=True, use_fake_hardware=True)
 
 
-def test_hardware_parameters_follow_input():
+def test_hardware_parameters_follow_input(tmp_path):
     spec, data = control_input()
     control = spec['systems']['fixture_system']
     data['arm']['control/control_gains.yaml']['tuned'] = {
@@ -233,59 +232,37 @@ def test_hardware_parameters_follow_input():
         control_gains='default')
     data['tool']['control/control_gains.yaml'] = {
         'default': {'joint1': dict(kp=8., kd=.4)}}
-    for prefix, can_interface in [('openarm_left_', 'can_left_test'),
-                                  ('openarm_right_', 'can_right_test')]:
-        control['params'].update(can_interface=can_interface, can_fd=False)
+    # Field names below are chosen by the caller's plugin.
+    control['plugin'] = 'fixture/CustomSystem'
+    control['params'] = {
+        'transport_endpoint': 'lab_device', 'sample_rate': 317}
+    arm_selection = control['components']['arm']
+    arm_selection['joint_params'] = {'custom_channel': list(range(7))}
+    tool_selection = control['components']['tool']
+    tool_selection['joint_params'] = {'sensor_family': ['test_sensor']}
+    profile = tmp_path/'hardware.yaml'
+    profile.write_text(yaml.safe_dump(
+        {'systems': spec['systems']}, sort_keys=False))
+    for prefix in ('openarm_left_', 'test_rig_'):
         for name in ('arm', 'tool'):
             spec[name]['prefix'] = prefix
         robot = support.assemble(spec, data, ros2_control=True,
-                                 use_fake_hardware=False)
+                                 hardware_config=str(profile))
         hardware = robot.find('ros2_control/hardware')
-        assert hardware.find('plugin').text == control['plugin']
-        params = {p.get('name'): p.text for p in hardware.findall('param')}
-        assert len(params) == len(hardware.findall('param'))
-        assert params['can_interface'] == control['params']['can_interface']
-        assert params['can_fd'].lower() == 'false'
-        assert params['arm_prefix'] == prefix.removeprefix('openarm_')
-        assert params['ee_type'] == spec['tool']['product']
-        assert float(params['kp_hand']) == 8. and float(
-            params['kd_hand']) == .4
-        for name, gains in data['arm']['control/control_gains.yaml'][control['components']['arm']['control_gains']].items():
-            for key, value in gains.items():
-                assert float(params[key+name.removeprefix('joint')]) == value
-
-    for side in ('left', 'right'):
-        spec['systems'] = {f'openarm_{side}_hardware_interface': control}
-        control['params'].update(can_fd=True)
-        overrides = dict(left_can_interface='runtime_left',
-                         right_can_interface='runtime_right', can_fd=False)
-        robot = support.assemble(spec, data, ros2_control=True,
-                                 use_fake_hardware=False, **overrides)
-        hardware = robot.find('ros2_control/hardware')
-        params = {p.get('name'): p.text for p in hardware.findall('param')}
-        assert params['can_interface'] == overrides[side + '_can_interface']
-        assert params['can_fd'].lower() == 'false'
-
-    spec['arm']['product'] = 'openarm_v1.0'
-    spec['systems'] = {'openarm_hardware_interface': control}
-    for name in ('arm', 'tool'):
-        spec[name]['prefix'] = 'openarm_'
-    for interface in (None, '', 'can3'):
-        overrides = {} if interface is None else dict(can_interface=interface)
-        robot = support.assemble(spec, data, version='v1.0', ros2_control=True,
-                                 use_fake_hardware=False, **overrides)
-        hardware = robot.find('ros2_control/hardware')
-        assert hardware.find("param[@name='can_interface']").text == (
-            interface or control['params']['can_interface'])
-
-    robot = support.assemble(spec, data, ros2_control=True,
-                             use_fake_hardware=True, fake_sensor_commands=True)
-    hardware = robot.find('ros2_control/hardware')
-    assert hardware.find('plugin').text == 'mock_components/GenericSystem'
-    params = {p.get('name'): p.text for p in hardware.findall('param')}
-    assert params['mock_sensor_commands'].lower() == 'true'
-    assert float(params['position_state_following_offset']) == 0.0
-    assert 'fake_sensor_commands' not in params and 'state_following_offset' not in params
+        assert hardware.findtext('plugin') == control['plugin']
+        assert {p.get('name'): p.text for p in hardware.findall('param')} == {
+            'transport_endpoint': 'lab_device', 'sample_rate': '317'}
+        joints = {j.get('name'): {p.get('name'): p.text for p in j.findall('param')}
+                  for j in robot.findall('ros2_control/joint')}
+        gripper = joints[prefix + 'finger_joint1']
+        assert gripper['sensor_family'] == 'test_sensor'
+        assert float(gripper['kp']) == 8. and float(gripper['kd']) == .4
+        for index, name in enumerate(arm_selection['joints']):
+            joint = joints[prefix + data['arm']['struct/topology.yaml']
+                           ['joints'][name].get('name', name)]
+            assert int(joint['custom_channel']) == index
+            assert all(float(joint[k]) == v for k, v in data['arm']
+                       ['control/control_gains.yaml']['tuned'][name].items())
 
     control.update(command_interfaces=[
                    'position'], state_interfaces=['position'])
@@ -298,14 +275,16 @@ def test_hardware_parameters_follow_input():
                 for i in joint.findall('state_interface')] == ['position']
 
 
-def test_articulated_body_control_uses_declared_names():
+def test_articulated_body_control_uses_declared_names(tmp_path):
     data = support.chain()
     data['struct/topology.yaml']['joints']['pivot']['type'] = 'prismatic'
     spec = support.preset(lift=support.component(prefix='platform_'))
     spec['systems'] = {'lift_control': dict(plugin='fixture/Lift', params=dict(device='lift_test'),
                                             components=dict(lift=dict(joints=list(data['struct/topology.yaml']['joints']), idx=[0, 1])))}
+    profile = tmp_path/'lift.yaml'
+    profile.write_text(yaml.safe_dump({'systems': spec['systems']}))
     robot = support.assemble(spec, {'lift': data},
-                             ros2_control=True, use_fake_hardware=False)
+                             ros2_control=True, hardware_config=str(profile))
     system = robot.find('ros2_control')
     assert system.get('name') == 'lift_control'
     assert system.find(
@@ -316,8 +295,7 @@ def test_articulated_body_control_uses_declared_names():
     assert {j.get('name') for j in system.findall('joint')} == expected
 
     robot = support.assemble(spec, {'lift': data}, ros2_control=True,
-                             use_fake_hardware=True, fake_sensor_commands=True)
+                             use_fake_hardware=True)
     assert robot.find(
         'ros2_control/hardware/plugin').text == 'mock_components/GenericSystem'
-    assert robot.find(
-        "ros2_control/hardware/param[@name='mock_sensor_commands']").text.lower() == 'true'
+    assert not robot.findall('ros2_control/hardware/param')

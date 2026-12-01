@@ -20,13 +20,9 @@ limitations under the License.
   <xacro:arg name="body_type" default="v10" />
   <xacro:arg name="robot_preset" default="" />
   <xacro:arg name="bimanual" default="true" />
+  <xacro:arg name="hardware_config" default="" />
   <xacro:arg name="ros2_control" default="false" />
   <xacro:arg name="use_fake_hardware" default="false" />
-  <xacro:arg name="fake_sensor_commands" default="false" />
-  <xacro:arg name="can_interface" default="" />
-  <xacro:arg name="left_can_interface" default="" />
-  <xacro:arg name="right_can_interface" default="" />
-  <xacro:arg name="can_fd" default="" />
 
   <xacro:openarm_require condition="${'$(arg arm_type)' in ['v10', 'v1.0', 'v1_0', 'openarm_v10', 'openarm_v1.0', 'openarm_v1_0']}" message="V1 entry requires arm_type:=v10." />
   <xacro:openarm_require condition="${'$(arg body_type)' == 'v10'}" message="V1 entry requires body_type:=v10." />
@@ -38,11 +34,7 @@ limitations under the License.
   <xacro:openarm_robot robot_preset="${preset_id}"
     ros2_control="$(arg ros2_control)"
     use_fake_hardware="$(arg use_fake_hardware)"
-    fake_sensor_commands="$(arg fake_sensor_commands)"
-    can_interface="$(arg can_interface)"
-    left_can_interface="$(arg left_can_interface)"
-    right_can_interface="$(arg right_can_interface)"
-    can_fd="$(arg can_fd)" />
+    hardware_config="$(arg hardware_config)" />
 
   <xacro:attribute name="name" value="${robot_name}" />
 

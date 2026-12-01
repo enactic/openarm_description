@@ -797,10 +797,6 @@ limitations under the License.
   <ros2_control name="openarm_left_hardware_interface" type="system">
     <hardware>
       <plugin>mock_components/GenericSystem</plugin>
-      <param name="mock_sensor_commands">False</param>
-      <param name="position_state_following_offset">0.0</param>
-      <param name="can_interface">can1</param>
-      <param name="can_fd">True</param>
     </hardware>
     <joint name="openarm_left_joint1">
       <param name="idx">1</param>
@@ -950,10 +946,6 @@ limitations under the License.
   <ros2_control name="openarm_right_hardware_interface" type="system">
     <hardware>
       <plugin>mock_components/GenericSystem</plugin>
-      <param name="mock_sensor_commands">False</param>
-      <param name="position_state_following_offset">0.0</param>
-      <param name="can_interface">can0</param>
-      <param name="can_fd">True</param>
     </hardware>
     <joint name="openarm_right_joint1">
       <param name="idx">1</param>
