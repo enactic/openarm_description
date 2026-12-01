@@ -67,6 +67,8 @@ xacro $(ros2 pkg prefix openarm_description)/share/openarm_description/urdf/open
 
 ### Hardware configuration
 
+The built-in real OpenArm presets emit `motor_id`, the active gripper's `motor_role`, and the selected gain profile's `kp` and `kd` on each applicable control joint. Direct custom OpenArmHW presets use the same `systems.<system>.components.<component>.joint_params` lists as external profiles. Pair these URDFs with an OpenArmHW driver that reads explicit joint bindings and treats an omitted end effector type as arm-only.
+
 `hardware_config:=<file>` lets another package define the `ros2_control` systems of a preset. The file's `systems` replace the preset's, so it decides how joints are grouped, which plugin each system uses and which parameters it receives. `use_fake_hardware`, `fake_sensor_commands` and the built-in hardware defaults are not used, and the CAN arguments cannot be combined with it.
 
 ```yaml

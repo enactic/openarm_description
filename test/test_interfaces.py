@@ -120,8 +120,9 @@ def control_input(product='openarm_v2.0'):
                           tool=support.component('end_effector', 'pinch_gripper', 'openarm_right_', connection=dict(attach_to='arm')))
     spec['systems'] = {'fixture_system': dict(
         plugin='openarm_hardware/OpenArmHW', params=dict(can_interface='can_test', can_fd=True),
-        components=dict(arm=dict(joints=list(data['struct/topology.yaml']['joints']), idx=list(range(7)), control_gains='default'),
-                        tool=dict(joints=['joint1'], idx=[8])))}
+        components=dict(arm=dict(joints=list(data['struct/topology.yaml']['joints']), idx=list(range(7)), control_gains='default',
+                                 joint_params=dict(motor_id=list(range(1, 8)))),
+                        tool=dict(joints=['joint1'], idx=[8], joint_params=dict(motor_id=[8], motor_role=['gripper']))))}
     return spec, {'arm': data, 'tool': support.pinch()}
 
 
@@ -246,13 +247,19 @@ def test_hardware_parameters_follow_input():
         assert len(params) == len(hardware.findall('param'))
         assert params['can_interface'] == control['params']['can_interface']
         assert params['can_fd'].lower() == 'false'
-        assert params['arm_prefix'] == prefix.removeprefix('openarm_')
         assert params['ee_type'] == spec['tool']['product']
-        assert float(params['kp_hand']) == 8. and float(
-            params['kd_hand']) == .4
-        for name, gains in data['arm']['control/control_gains.yaml'][control['components']['arm']['control_gains']].items():
-            for key, value in gains.items():
-                assert float(params[key+name.removeprefix('joint')]) == value
+        joints = {j.get('name'): {p.get('name'): p.text for p in j.findall('param')}
+                  for j in robot.findall('ros2_control/joint')}
+        gripper = joints[prefix + 'finger_joint1']
+        assert gripper['motor_role'] == 'gripper' and gripper['motor_id'] == '8'
+        assert float(gripper['kp']) == 8. and float(gripper['kd']) == .4
+        for index, name in enumerate(control['components']['arm']['joints'], 1):
+            values = data['arm']['control/control_gains.yaml']['tuned'][name]
+            joint = joints[prefix + data['arm']['struct/topology.yaml']
+                           ['joints'][name].get('name', name)]
+            assert int(joint['motor_id']) == index
+            assert all(float(joint[key]) ==
+                       value for key, value in values.items())
 
     for side in ('left', 'right'):
         spec['systems'] = {f'openarm_{side}_hardware_interface': control}
