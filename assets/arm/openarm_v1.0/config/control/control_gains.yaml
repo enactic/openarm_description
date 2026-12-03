@@ -61,7 +61,7 @@ mujoco:
     kp: 30.0
     kd: 1.5
 
-# Isaac Sim 6.1 joint-coordinate gains before USD angular unit conversion.
+# Isaac Sim 6.2 joint-coordinate gains before USD angular unit conversion.
 isaac:
   if_sim: true
   unit: {kp: N*m/rad, kd: N*m*s/rad}
