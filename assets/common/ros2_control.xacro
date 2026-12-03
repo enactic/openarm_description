@@ -56,13 +56,13 @@ limitations under the License.
   </xacro:macro>
 
   <xacro:macro name="openarm_load_control_profiles"
-    params="components selection descriptions out_name file:=control/control_gains.yaml selector:=control_gains index:=0 result:=${dict()}">
+    params="components system descriptions out_name file:=control/control_gains.yaml selector:=control_gains index:=0 result:=${dict()}">
     <xacro:if value="${index &lt; len(components)}">
       <xacro:property name="name" value="${components[index]}" />
       <xacro:property name="description" value="${descriptions[name]}" />
       <xacro:openarm_load_joint_profile config_root="${description['config_root']}" file="${file}"
-        group="${selection[name].get(selector)}" joint_keys="${description['topology']['joints']}" out_name="gains" />
-      <xacro:openarm_load_control_profiles components="${components}" selection="${selection}" descriptions="${descriptions}"
+        system="${system}" group="${system['components'][name].get(selector)}" joint_keys="${description['topology']['joints']}" out_name="gains" />
+      <xacro:openarm_load_control_profiles components="${components}" system="${system}" descriptions="${descriptions}"
         out_name="next_profiles" file="${file}" selector="${selector}" index="${index + 1}" result="${dict(list(result.items()) + [(name, gains)])}" />
       <xacro:property name="${out_name}" value="${next_profiles}" scope="parent" lazy_eval="false" />
     </xacro:if>
@@ -127,12 +127,12 @@ limitations under the License.
       <xacro:property name="joint_indices" value="${[idx for idx, name, joint in ordered_bindings]}" lazy_eval="false" />
       <xacro:openarm_require condition="${len(python.set(joint_names)) == len(joint_names) and python.all(name not in claimed_joints for name in joint_names)}"
         message="${'System `%s` contains a duplicate joint assignment.' % system_name}" />
-      <xacro:openarm_load_control_profiles components="${components}" selection="${selection}"
+      <xacro:openarm_load_control_profiles components="${components}" system="${control}"
         descriptions="${component_descriptions}" out_name="control_profiles" />
       <xacro:property name="joint_parameters" value="${None}" lazy_eval="false" />
       <xacro:property name="initial_positions" value="${None}" lazy_eval="false" />
       <xacro:if value="${external}">
-        <xacro:openarm_load_control_profiles components="${components}" selection="${selection}" descriptions="${component_descriptions}"
+        <xacro:openarm_load_control_profiles components="${components}" system="${control}" descriptions="${component_descriptions}"
           file="control/initial_positions.yaml" selector="init_pos" out_name="position_profiles" />
         <xacro:property name="initial_positions" value="${[python.float(position_profiles[name].get(joint, 0.0)) for idx, name, joint in ordered_bindings]}" lazy_eval="false" />
         <!-- joint_params maps a parameter name to one value per listed joint. -->

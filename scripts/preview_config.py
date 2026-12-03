@@ -39,6 +39,7 @@ def expand_preview_model(path, mappings, preset):
                 profile.setAttribute('group', '${%r}' % group)
                 profile.setAttribute(
                     'joint_keys', '${component_descriptions[%r]["topology"]["joints"]}' % component)
+                profile.setAttribute('system', '${dict(if_sim=%r)}' % system.get('if_sim', False))
                 profile.setAttribute('out_name', profile_name)
                 doc.documentElement.appendChild(profile)
             for key in selection['joints']:
