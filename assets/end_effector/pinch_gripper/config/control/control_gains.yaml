@@ -14,13 +14,11 @@
 
 # default: legacy OpenArmHW motor gains; mujoco: joint-coordinate servo gains.
 default:
-  unit: {kp: N*m/rad, kd: N*m*s/rad}
   joint1:
     kp: 5.0
     kd: 0.1
 mujoco:
   if_sim: true
-  unit: {kp: N*m/rad, kd: N*m*s/rad}
   joint1:
     kp: 10.0
     kd: 0.2
@@ -28,5 +26,4 @@ mujoco:
 # Isaac Sim 6.2 joint-coordinate gains before USD angular unit conversion.
 isaac:
   if_sim: true
-  unit: {kp: N*m/rad, kd: N*m*s/rad}
   joint1: {kp: 10.0, kd: 0.2}

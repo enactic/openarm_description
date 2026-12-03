@@ -62,6 +62,10 @@ limitations under the License.
       <xacro:property name="description" value="${descriptions[name]}" />
       <xacro:openarm_load_joint_profile config_root="${description['config_root']}" file="${file}"
         system="${system}" group="${system['components'][name].get(selector)}" joint_keys="${description['topology']['joints']}" out_name="gains" />
+      <xacro:if value="${selector == 'control_gains'}">
+        <xacro:property name="gains" lazy_eval="false"
+          value="${dict([(joint, dict([(key, value) for key, value in params.items() if key != 'unit'])) for joint, params in gains.items()])}" />
+      </xacro:if>
       <xacro:openarm_load_control_profiles components="${components}" system="${system}" descriptions="${descriptions}"
         out_name="next_profiles" file="${file}" selector="${selector}" index="${index + 1}" result="${dict(list(result.items()) + [(name, gains)])}" />
       <xacro:property name="${out_name}" value="${next_profiles}" scope="parent" lazy_eval="false" />

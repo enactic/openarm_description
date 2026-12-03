@@ -22,12 +22,11 @@ limitations under the License.
   <xacro:macro name="openarm_load_joint_profile" params="config_root file group joint_keys out_name system:=${None}">
     <xacro:property name="profile" value="${dict()}" lazy_eval="false" />
     <xacro:if value="${group != None}">
-      <xacro:property name="metadata" value="${['if_sim', 'unit'] if file == 'control/control_gains.yaml' else ['if_sim']}" />
       <xacro:property name="groups" value="${xacro.load_yaml(config_root + '/' + file)}" lazy_eval="false" />
       <xacro:openarm_require condition="${python.isinstance(group, str) and group in groups}"
         message="${'Unknown parameter group `%s` in %s/%s.' % (group, config_root, file)}" />
       <xacro:property name="profile" value="${groups[group]}" lazy_eval="false" />
-      <xacro:openarm_require condition="${python.isinstance(profile, dict) and python.all(key in metadata or key in joint_keys for key in profile)}"
+      <xacro:openarm_require condition="${python.isinstance(profile, dict) and python.all(key == 'if_sim' or key in joint_keys for key in profile)}"
         message="${'Parameter group `%s` in %s must use component joint keys.' % (group, file)}" />
       <xacro:openarm_require condition="${python.type(profile.get('if_sim', False)) == python.type(True)}"
         message="${'Parameter group `%s` in %s requires a boolean if_sim.' % (group, file)}" />
@@ -37,7 +36,7 @@ limitations under the License.
           message="${'System if_sim must be a boolean when selecting `%s` from %s.' % (group, file)}" />
         <xacro:openarm_require condition="${not profile.get('if_sim', False) or system.get('if_sim', False)}"
           message="${'Simulation-only group `%s` in %s requires if_sim: true on the selecting system.' % (group, file)}" />
-        <xacro:property name="profile" value="${dict([(key, value) for key, value in profile.items() if key not in metadata])}" lazy_eval="false" />
+        <xacro:property name="profile" value="${dict([(key, value) for key, value in profile.items() if key != 'if_sim'])}" lazy_eval="false" />
       </xacro:if>
     </xacro:if>
     <xacro:property name="${out_name}" value="${profile}" scope="parent" lazy_eval="false" />

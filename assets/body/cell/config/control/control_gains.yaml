@@ -15,7 +15,6 @@
 default: {}
 mujoco:
   if_sim: true
-  unit: {kp: N/m, kd: N*s/m}
   joint1:
     kp: 8000.0
     kd: 4000.0
@@ -23,5 +22,4 @@ mujoco:
 # Isaac Sim 6.2 joint-coordinate gains before USD angular unit conversion.
 isaac:
   if_sim: true
-  unit: {kp: N/m, kd: N*s/m}
   joint1: {kp: 200000.0, kd: 4188.0}

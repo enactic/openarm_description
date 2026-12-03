@@ -14,7 +14,6 @@
 
 # mujoco: position-servo gains from the simulation model.
 default:
-  unit: {kp: N*m/rad, kd: N*m*s/rad}
   joint1:
     kp: 70.0
     kd: 2.75
@@ -38,7 +37,6 @@ default:
     kd: 0.5
 mujoco:
   if_sim: true
-  unit: {kp: N*m/rad, kd: N*m*s/rad}
   joint1:
     kp: 230.0
     kd: 2.7
@@ -64,7 +62,6 @@ mujoco:
 # Isaac Sim 6.2 joint-coordinate gains before USD angular unit conversion.
 isaac:
   if_sim: true
-  unit: {kp: N*m/rad, kd: N*m*s/rad}
   joint1: {kp: 230, kd: 19}
   joint2: {kp: 230, kd: 15}
   joint3: {kp: 190, kd: 12}
