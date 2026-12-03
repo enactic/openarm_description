@@ -14,11 +14,19 @@
 
 # default: legacy OpenArmHW motor gains.
 default:
+  unit: {kp: N*m/rad, kd: N*m*s/rad}
   joint2:
     kp: 5.0
     kd: 0.1
 mujoco:
   if_sim: true
+  unit: {kp: N/m, kd: N*s/m}
   joint2:
     kp: 5664.0
     kd: 113.3
+
+# Isaac Sim 6.1 joint-coordinate gains before USD angular unit conversion.
+isaac:
+  if_sim: true
+  unit: {kp: N/m, kd: N*s/m}
+  joint2: {kp: 5664, kd: 113.3}

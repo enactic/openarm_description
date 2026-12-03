@@ -101,6 +101,8 @@ systems:
 
 A group in `control_gains.yaml` or `initial_positions.yaml` can set `if_sim: true` alongside its joint entries. Selecting it requires `if_sim: true` on the same system. Unmarked groups are available to all systems. In `joint_dynamics.yaml`, the same flag records the intended use of a component profile.
 
+Gain profiles may include a group-level `unit` mapping for `kp` and `kd`. Units document the stored values. Xacro emits the joint gains without converting them. For example, the V1 parallel gripper default uses motor-angle gains, while its simulation profiles use linear finger travel.
+
 Keys other than these are ignored, so the calling package can keep its own settings in the same file. Parameter values are written as strings.
 
 ### Single components
