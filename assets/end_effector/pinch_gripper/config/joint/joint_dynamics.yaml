@@ -23,3 +23,12 @@ mujoco:
     frictionloss: 0.0
     damping: 0.6
     armature: 0.002
+
+isaac:
+  if_sim: true
+  joint1:
+    armature: 0.002
+    damping: 0.6
+  joint2:
+    armature: 0.002
+    damping: 0.6
