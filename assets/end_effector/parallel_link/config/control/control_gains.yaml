@@ -17,9 +17,8 @@ default:
   joint2:
     kp: 5.0
     kd: 0.1
-# The MuJoCo servo gains are disabled until gain groups record whether their
-# values are safe for real hardware; OpenArmHW would apply them as motor gains.
-# mujoco:
-#   joint2:
-#     kp: 5664.0
-#     kd: 113.3
+mujoco:
+  if_sim: true
+  joint2:
+    kp: 5664.0
+    kd: 113.3

@@ -36,6 +36,7 @@ default:
     kp: 10.0
     kd: 0.5
 mujoco:
+  if_sim: true
   joint1:
     kp: 230.0
     kd: 2.7
