@@ -228,7 +228,7 @@ limitations under the License.
     <collision name="openarm_left_link5_collision">
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://openarm_description/assets/arm/openarm_v2.0/meshes/collision/link5/link5.stl" scale="1 -1 1"/>
+        <mesh filename="package://openarm_description/assets/arm/openarm_v2.0/meshes/collision/link5/wrist_clearance/link5.stl" scale="1 -1 1"/>
       </geometry>
     </collision>
     <inertial>
@@ -286,10 +286,28 @@ limitations under the License.
         <mesh filename="package://openarm_description/assets/end_effector/pinch_gripper/meshes/visual/ee_base_link.dae" scale="1 -1 1"/>
       </geometry>
     </visual>
-    <collision name="openarm_left_ee_base_link_collision">
+    <collision name="openarm_left_ee_base_link_housing_collision">
       <origin rpy="-0.0 -0.0 0.0" xyz="0.0205 0.0 0.0"/>
       <geometry>
         <mesh filename="package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/ee_base_link.stl" scale="1 -1 1"/>
+      </geometry>
+    </collision>
+    <collision name="openarm_left_ee_base_link_gusset_collision">
+      <origin rpy="-0.0 -0.0 0.0" xyz="0.0205 0.0 0.0"/>
+      <geometry>
+        <mesh filename="package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/housing_gusset.stl" scale="1 -1 1"/>
+      </geometry>
+    </collision>
+    <collision name="openarm_left_ee_base_link_bar_collision">
+      <origin rpy="-0.0 -0.0 0.0" xyz="0.0205 0.0 0.0"/>
+      <geometry>
+        <mesh filename="package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/mount_bar.stl" scale="1 -1 1"/>
+      </geometry>
+    </collision>
+    <collision name="openarm_left_ee_base_link_flange_collision">
+      <origin rpy="-0.0 -0.0 0.0" xyz="0.0205 0.0 0.0"/>
+      <geometry>
+        <mesh filename="package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/mount_flange.stl" scale="1 -1 1"/>
       </geometry>
     </collision>
     <inertial>
@@ -517,7 +535,7 @@ limitations under the License.
     <collision name="openarm_right_link5_collision">
       <origin rpy="0 0 0" xyz="0 0 0"/>
       <geometry>
-        <mesh filename="package://openarm_description/assets/arm/openarm_v2.0/meshes/collision/link5/link5.stl" scale="1 1 1"/>
+        <mesh filename="package://openarm_description/assets/arm/openarm_v2.0/meshes/collision/link5/wrist_clearance/link5.stl" scale="1 1 1"/>
       </geometry>
     </collision>
     <inertial>
@@ -575,10 +593,28 @@ limitations under the License.
         <mesh filename="package://openarm_description/assets/end_effector/pinch_gripper/meshes/visual/ee_base_link.dae" scale="1 1 1"/>
       </geometry>
     </visual>
-    <collision name="openarm_right_ee_base_link_collision">
+    <collision name="openarm_right_ee_base_link_housing_collision">
       <origin rpy="0.0 -0.0 0.0" xyz="0.0205 0.0 0.0"/>
       <geometry>
         <mesh filename="package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/ee_base_link.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+    <collision name="openarm_right_ee_base_link_gusset_collision">
+      <origin rpy="0.0 -0.0 0.0" xyz="0.0205 0.0 0.0"/>
+      <geometry>
+        <mesh filename="package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/housing_gusset.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+    <collision name="openarm_right_ee_base_link_bar_collision">
+      <origin rpy="0.0 -0.0 0.0" xyz="0.0205 0.0 0.0"/>
+      <geometry>
+        <mesh filename="package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/mount_bar.stl" scale="1 1 1"/>
+      </geometry>
+    </collision>
+    <collision name="openarm_right_ee_base_link_flange_collision">
+      <origin rpy="0.0 -0.0 0.0" xyz="0.0205 0.0 0.0"/>
+      <geometry>
+        <mesh filename="package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/mount_flange.stl" scale="1 1 1"/>
       </geometry>
     </collision>
     <inertial>

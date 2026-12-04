@@ -14,7 +14,8 @@
 
 default:
   base_link:
-    origin:
+  - name: housing
+    origin: &base_collision_origin
       x: 0.0
       y: 0.0
       z: 0.0
@@ -23,10 +24,25 @@ default:
       yaw: 0.0
     geometry:
       mesh: "package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/ee_base_link.stl"
-      scale:
+      scale: &unit_scale
         x: 1
         y: 1
         z: 1
+  - name: gusset
+    origin: *base_collision_origin
+    geometry:
+      mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/housing_gusset.stl
+      scale: *unit_scale
+  - name: bar
+    origin: *base_collision_origin
+    geometry:
+      mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/mount_bar.stl
+      scale: *unit_scale
+  - name: flange
+    origin: *base_collision_origin
+    geometry:
+      mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/mount_flange.stl
+      scale: *unit_scale
   link1:
     origin:
       x: 0
@@ -57,6 +73,7 @@ default:
         z: 1
 
 split_fingers_5parts:
+  # TODO: Add the gripper mount flange and bar collision hulls to the Isaac recipe.
   base_link:
     origin:
       x: 0.0

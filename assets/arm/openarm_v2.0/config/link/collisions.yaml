@@ -92,7 +92,7 @@ default:
       pitch: -0
       yaw: 0
     geometry:
-      mesh: "package://openarm_description/assets/arm/openarm_v2.0/meshes/collision/link5/link5.stl"
+      mesh: "package://openarm_description/assets/arm/openarm_v2.0/meshes/collision/link5/wrist_clearance/link5.stl"
       scale:
         x: 1
         y: 1
