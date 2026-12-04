@@ -184,6 +184,10 @@ limitations under the License.
       emit_grasp_frame="${emit_grasp_frame}"
       out_name="component_runtime" />
 
+    <xacro:if value="${not component_runtime['skip_mount_joint'] and 'mount_joint_name' in component_desc}">
+      <xacro:property name="_record_mount_joint" lazy_eval="false"
+        value="${mount_joint_owners.append((component_desc['mount_joint_name'], component_name))}" />
+    </xacro:if>
     <xacro:property name="runtime_link_name_map"
       value="${dict(list(component_desc['link_name_map'].items()) + ([(component_runtime['collapse_source_link'], component_runtime['collapse_child_link'])] if component_runtime['collapse_source_link'] != 'none' else []))}" lazy_eval="false" />
     <xacro:property name="component_desc" value="${dict(component_desc, link_name_map=runtime_link_name_map, base_frame_shift=component_runtime['base_frame_shift'])}" lazy_eval="false" />
@@ -237,6 +241,26 @@ limitations under the License.
     </xacro:if>
   </xacro:macro>
 
+  <!-- Reserve every declared link name, including a link consumed by terminal folding.
+       Only emitted reference frames and mount joints introduce additional names. -->
+  <xacro:macro name="openarm_validate_unique_names" params="root_frame component_descriptions mount_joint_owners">
+    <xacro:property name="reference_owners" lazy_eval="false"
+      value="${[(desc['prefix'] + key, name) for name, desc in component_descriptions.items() for key, ref in desc['reference_points'].items() if ref.get('emit', False)]}" />
+    <xacro:property name="link_owners" lazy_eval="false"
+      value="${[(root_frame, 'robot.root_frame')] + reference_owners + [(link, name) for name, desc in component_descriptions.items() for link in desc['link_name_map'].values()]}" />
+    <xacro:property name="joint_owners" lazy_eval="false"
+      value="${mount_joint_owners + [(link + '_joint', name) for link, name in reference_owners] + [(joint, name) for name, desc in component_descriptions.items() for joint in desc['joint_name_map'].values()]}" />
+    <xacro:property name="duplicates" lazy_eval="false"
+      value="${[(kind, item, python.sorted(python.set(owner for other, owner in owners if other == item))) for kind, owners in [('link', link_owners), ('joint', joint_owners)] for item in python.sorted(python.set(entry for entry, owner in owners)) if len([1 for other, owner in owners if other == item]) &gt; 1]}" />
+    <xacro:if value="${bool(duplicates)}">
+      <xacro:property name="conflict" value="${duplicates[0]}" />
+      <xacro:property name="owners" value="${' and '.join('`%s`' % owner for owner in conflict[2])}" />
+      <xacro:property name="cause" value="${'is produced more than once by' if len(conflict[2]) == 1 else 'is produced by'}" />
+      <xacro:openarm_require condition="${False}"
+        message="${'Invalid robot preset: %s name `%s` %s %s.' % (conflict[0], conflict[1], cause, owners)}" />
+    </xacro:if>
+  </xacro:macro>
+
   <xacro:macro name="openarm_assemble_robot"
     params="component_api robot_preset emit_grasp_frame:=false out_name:=component_descriptions">
 
@@ -251,6 +275,7 @@ limitations under the License.
     <xacro:property name="enabled_components" value="${[name for name in components if robot_preset[name]['enabled']]}" lazy_eval="false" />
     <xacro:openarm_collect_component_descriptions names="${enabled_components}" robot_preset="${robot_preset}"
       component_api="${component_api}" options="${dict(emit_grasp_frame=emit_grasp_frame)}" out_name="component_descriptions" />
+    <xacro:property name="mount_joint_owners" value="${[]}" lazy_eval="false" />
     <xacro:property name="${out_name}" value="${component_descriptions}" scope="parent" lazy_eval="false" />
 
     <link name="${root_frame}" />
@@ -262,6 +287,8 @@ limitations under the License.
       robot_preset="${robot_preset}"
       root_frame="${root_frame}"
       emit_grasp_frame="${emit_grasp_frame}" />
+    <xacro:openarm_validate_unique_names root_frame="${root_frame}" component_descriptions="${component_descriptions}"
+      mount_joint_owners="${mount_joint_owners}" />
   </xacro:macro>
 
 </robot>

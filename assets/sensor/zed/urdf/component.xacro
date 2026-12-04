@@ -35,6 +35,7 @@ limitations under the License.
                    prefix=component_prefix,
 
                    root_link_actual=sensor_root_link,
+                   mount_joint_name=sensor_name + '_mount_joint',
                    topology=dict(links=dict(base_link=dict(name=sensor_root_link)), joints=dict()),
                    reference_points=empty_dict,
                    joint_origins=empty_dict,

@@ -294,3 +294,41 @@ def test_invalid_attachment_references_are_rejected(error):
         spec['tool']['connection']['parent'] = 'world'
     with pytest.raises(xacro.XacroException):
         assemble(spec, data)
+
+
+def test_duplicate_exported_link_names_are_rejected():
+    spec, data = installed_tool()
+    spec['arm2'] = component('arm', 'fixture_arm', 'arm_', connection=dict(
+        attach_to='arm', parent_reference_point='port'))
+    spec['robot']['components'].append('arm2')
+    data['arm2'] = data['arm']
+    with pytest.raises(xacro.XacroException, match='link name `arm_middle` is produced by `arm` and `arm2`'):
+        assemble(spec, data)
+
+
+@pytest.mark.parametrize('generated', ['root_mount_joint', 'port_joint'])
+def test_generated_fixed_joint_names_are_checked(generated):
+    spec, data = installed_tool()
+    data['arm']['struct/reference_points.yaml']['port']['emit'] = True
+    data['arm']['struct/topology.yaml']['joints']['end']['name'] = generated
+    with pytest.raises(xacro.XacroException, match=f'joint name `arm_{generated}`'):
+        assemble(spec, data)
+
+
+def test_terminal_folding_reserves_link_but_omits_mount_joint():
+    spec, data = installed_tool(collapse=True)
+    data['tool']['struct/topology.yaml']['joints']['joint1']['name'] = 'ee_base_link_mount_joint'
+    robot = assemble(spec, data)
+    assert robot.find(
+        "joint[@name='tool_ee_base_link_mount_joint']").get('type') == 'revolute'
+    spec['tool']['prefix'] = 'arm_'
+    data['arm']['struct/topology.yaml']['links']['tip']['name'] = 'ee_base_link'
+    with pytest.raises(xacro.XacroException, match='link name `arm_ee_base_link`'):
+        assemble(spec, data)
+
+
+def test_moving_joint_without_limits_is_rejected():
+    spec, data = installed_tool()
+    del data['arm']['joint/joint_limits.yaml']['end']
+    with pytest.raises(xacro.XacroException, match='is missing from joint/joint_limits.yaml'):
+        assemble(spec, data)
