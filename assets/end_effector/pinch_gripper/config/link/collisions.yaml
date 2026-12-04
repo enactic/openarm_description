@@ -14,8 +14,7 @@
 
 default:
   base_link:
-  - name: housing
-    origin: &base_collision_origin
+    origin:
       x: 0.0
       y: 0.0
       z: 0.0
@@ -24,25 +23,10 @@ default:
       yaw: 0.0
     geometry:
       mesh: "package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/ee_base_link.stl"
-      scale: &unit_scale
+      scale:
         x: 1
         y: 1
         z: 1
-  - name: gusset
-    origin: *base_collision_origin
-    geometry:
-      mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/housing_gusset.stl
-      scale: *unit_scale
-  - name: bar
-    origin: *base_collision_origin
-    geometry:
-      mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/mount_bar.stl
-      scale: *unit_scale
-  - name: flange
-    origin: *base_collision_origin
-    geometry:
-      mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/mount_flange.stl
-      scale: *unit_scale
   link1:
     origin:
       x: 0
@@ -83,7 +67,7 @@ split_fingers_5parts:
       pitch: -1.5707963267948966
       yaw: 0.0
     geometry:
-      mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/ee_base_link.stl
+      mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/normal_mesh_1part/ee_base_link_00_housing.stl
       scale:
         x: 1
         y: 1
