@@ -1,13 +1,22 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
+# /// script
+# requires-python = ">=3.10"
+# dependencies = ["numpy", "pycollada", "scipy", "trimesh"]
+# ///
 """Read-only checks for one visual, collision mesh or explicitly declared convex STL."""
 import argparse
 import sys
 from pathlib import Path
 
-import numpy as np
-import trimesh
-from scipy.spatial import ConvexHull, QhullError
+try:
+    import numpy as np
+    import trimesh
+    from scipy.spatial import ConvexHull, QhullError
+except ImportError as exc:
+    print(f'Unable to check mesh: {exc}. Run this script with `uv run`, '
+          'or install NumPy, SciPy, trimesh and pycollada.', file=sys.stderr)
+    sys.exit(2)
 
 
 def primitives(path):
