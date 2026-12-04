@@ -60,10 +60,10 @@ For example, trace `secondary_arm_end_effector_camera` in `presets/v2/default_bi
 
 ## Check new meshes
 
-Run [scripts/check_mesh.py](scripts/check_mesh.py) on each new or modified referenced DAE or STL. Pass the actual scale from the expanded URDF and, when known, the expected longest dimension in metres. For DAE, the checker applies node transforms and declared units. It measures in the RViz convention and fails the check for a missing or non-`Z_UP` declaration. Compare the result with a known CAD dimension. Mirroring is intentional for some instances.
+Run [dev/check_mesh.py](../../../dev/check_mesh.py) on each new or modified referenced DAE or STL. Pass the actual scale from the expanded URDF and, when known, the expected longest dimension in metres. For DAE, the checker applies node transforms and declared units. It measures in the RViz convention and fails the check for a missing or non-`Z_UP` declaration. Compare the result with a known CAD dimension. Mirroring is intentional for some instances.
 
 ```bash
-uv run .agents/skills/openarm-add-component/scripts/check_mesh.py visual "$mesh" --scale 0.001 0.001 0.001
+uv run dev/check_mesh.py visual "$mesh" --scale 0.001 0.001 0.001
 ```
 
 The script declares NumPy, SciPy, trimesh and pycollada as inline dependencies, so `uv run` provides them in a temporary environment. `convex` also needs Open3D: use `uv run --with open3d`. Without uv, run it with `python3` from an environment that has these packages. They are development tools; keep them out of `package.xml`. Visual checks flag normals and winding. Use `collision` to also flag open and non-manifold edges and small isolated face groups. Ordinary CAD assets may contain contacting pieces or duplicate faces; inspect warnings in context before repairing them. Use `convex` only for an STL explicitly supplied as one convex hull. This also checks connectedness, manifold vertices, self-intersections, duplicate/degenerate faces, outward orientation, and hull volume. Check each declared hull separately. Warnings on ordinary meshes are advisory; a failed convex check needs resolution before describing that asset as a convex hull. For other formats inspect the equivalent properties in the source tool.
