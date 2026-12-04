@@ -72,6 +72,7 @@ xacro $(ros2 pkg prefix openarm_description)/share/openarm_description/urdf/open
 ```yaml
 systems:
   MujocoSystem:
+    if_sim: true
     plugin: mujoco_ros2_control/MujocoSystemInterface   # default: mock_components/GenericSystem
     params: {mujoco_model: /path/to/scene.xml, initial_keyframe: home}
     command_interfaces: [position]                      # default: position, velocity, effort
@@ -81,13 +82,14 @@ systems:
         joints: [joint1, joint2, joint3, joint4, joint5, joint6, joint7]
         idx: [1, 2, 3, 4, 5, 6, 7]         # optional
         init_pos: default                  # optional
-        control_gains: default             # optional
+        control_gains: mujoco              # optional
         joint_params:                      # optional
           can_id: [1, 2, 3, 4, 5, 6, 7]
 ```
 
 | Key | Written to the URDF as |
 | --- | --- |
+| `if_sim` | Used during expansion to allow simulation-only parameter groups for this system. Defaults to `false`. |
 | `plugin` | `<hardware><plugin>` |
 | `params` | `<hardware><param>`, unchanged |
 | `command_interfaces`, `state_interfaces` | the interfaces of every joint in the system |
@@ -96,6 +98,21 @@ systems:
 | `init_pos` | `initial_value` of the `position` state interface, from `control/initial_positions.yaml` |
 | `control_gains` | joint parameters named as in `control/control_gains.yaml`, for example `kp` and `kd` |
 | `joint_params` | joint parameters; each list holds one scalar per listed joint, and `null` skips that joint |
+
+A group in `control_gains.yaml` or `initial_positions.yaml` can set `if_sim: true` alongside its joint entries. Selecting it requires `if_sim: true` on the same system. Unmarked groups are available to all systems. In `joint_dynamics.yaml`, the same flag records the intended use of a component profile.
+
+Gain units default to the joint coordinate: `kp` and `kd` use `N*m/rad` and `N*m*s/rad` for rotational joints, or `N/m` and `N*s/m` for prismatic joints.
+When a gain uses a different unit, record it in the joint's optional `unit` mapping. For example, the V1 parallel gripper's prismatic `joint2` uses motor-angle gains on hardware:
+
+```yaml
+default:
+  joint2:
+    kp: 5.0
+    kd: 0.1
+    unit: {kp: N*m/rad, kd: N*m*s/rad}
+```
+
+Xacro emits the stored gain values without converting them or exporting the unit metadata.
 
 Keys other than these are ignored, so the calling package can keep its own settings in the same file. Parameter values are written as strings.
 

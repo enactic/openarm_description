@@ -14,6 +14,7 @@
 
 # Joint-side SI units; MuJoCo tuning, including estimated armature.
 mujoco:
+  if_sim: true
   joint1:
     frictionloss: 0.2
     damping: 1.0
@@ -42,3 +43,27 @@ mujoco:
     frictionloss: 0.04
     damping: 0.9
     armature: 0.002
+
+isaac:
+  if_sim: true
+  joint1:
+    armature: 0.016
+    frictionloss: 0.2
+  joint2:
+    armature: 0.016
+    frictionloss: 0.2
+  joint3:
+    armature: 0.03
+    frictionloss: 0.1
+  joint4:
+    armature: 0.03
+    frictionloss: 0.1
+  joint5:
+    armature: 0.002
+    frictionloss: 0.04
+  joint6:
+    armature: 0.002
+    frictionloss: 0.04
+  joint7:
+    armature: 0.002
+    frictionloss: 0.04

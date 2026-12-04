@@ -13,5 +13,6 @@
 # limitations under the License.
 
 mujoco:
+  if_sim: true
   joint1:
     damping: 50.0

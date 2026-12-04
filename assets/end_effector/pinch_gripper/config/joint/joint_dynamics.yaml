@@ -14,6 +14,7 @@
 
 # Joint-side SI units: parallel-link armature is in kg; pinch armature is in kg*m^2.
 mujoco:
+  if_sim: true
   joint1:
     frictionloss: 0.0
     damping: 0.6
@@ -22,3 +23,12 @@ mujoco:
     frictionloss: 0.0
     damping: 0.6
     armature: 0.002
+
+isaac:
+  if_sim: true
+  joint1:
+    armature: 0.002
+    damping: 0.6
+  joint2:
+    armature: 0.002
+    damping: 0.6
