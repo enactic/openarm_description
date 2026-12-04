@@ -112,8 +112,9 @@ limitations under the License.
         message="${'System `%s` requires equally sized joints and idx lists.' % system_name}" />
       <xacro:property name="components" value="${[name for name in selection if name in component_descriptions and selection[name]['joints']]}" lazy_eval="false" />
       <xacro:property name="bindings" value="${[(name, joint) for name in components for joint in selection[name]['joints']]}" lazy_eval="false" />
-      <xacro:openarm_require condition="${python.all(joint in component_descriptions[name]['topology']['joints'] for name, joint in bindings)}"
-        message="${'System `%s` references an unknown joint.' % system_name}" />
+      <xacro:property name="unknown_bindings" value="${[(name, joint) for name, joint in bindings if joint not in component_descriptions[name]['topology']['joints']]}" lazy_eval="false" />
+      <xacro:openarm_require condition="${len(unknown_bindings) == 0}"
+        message="${'System `%s` references unknown joint `%s` of component `%s`; use a joint key from its topology.yaml.' % (system_name, unknown_bindings[0][1], unknown_bindings[0][0]) if unknown_bindings else ''}" />
       <xacro:property name="command_interfaces" value="${control.get('command_interfaces', ['position', 'velocity', 'effort'])}" lazy_eval="false" />
       <xacro:property name="state_interfaces" value="${control.get('state_interfaces', ['position', 'velocity', 'effort'])}" lazy_eval="false" />
       <xacro:openarm_require condition="${command_interfaces or state_interfaces}"

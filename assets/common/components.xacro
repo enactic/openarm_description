@@ -78,6 +78,8 @@ limitations under the License.
     <xacro:property name="component_joint_mimics" value="${dict([(name, cfg['mimic']) for name, cfg in component_topology['joints'].items() if 'mimic' in cfg])}" lazy_eval="false" />
     <xacro:openarm_load_joint_profile config_root="${component_cfg_root}" file="joint/joint_dynamics.yaml"
       group="${component_cfg.get('joint_dynamics')}" joint_keys="${component_topology['joints']}" out_name="component_joint_dynamics" />
+    <xacro:openarm_require condition="${'inertials' in component_cfg}"
+      message="${'Component `%s` must define inertials, the name of a profile in config/inertials/ (usually nominal).' % component_name}" />
     <xacro:property name="component_inertials" value="${xacro.load_yaml(component_cfg_root + '/inertials/' + component_cfg['inertials'] + '.yaml')}" lazy_eval="false" />
     <xacro:openarm_load_geometry_group component_name="${component_name}" component_cfg="${component_cfg}"
       config_root="${component_cfg_root}" kind="visuals" out_name="component_visuals" />
@@ -100,6 +102,7 @@ limitations under the License.
                    prefix=component_prefix,
 
                    root_link_actual=component_root_link_actual,
+                   mount_joint_name=component_root_link_actual + '_mount_joint',
                    topology=component_topology,
                    reference_points=component_reference_points,
                    joint_origins=component_joint_origins,

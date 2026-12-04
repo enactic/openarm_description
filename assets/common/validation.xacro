@@ -108,6 +108,10 @@ limitations under the License.
   <xacro:macro name="openarm_validate_robot_preset"
     params="components robot_preset">
 
+    <xacro:property name="missing_fields" lazy_eval="false"
+      value="${[(name, field) for name in components if name in robot_preset for field in ['type', 'enabled'] if field not in robot_preset[name]]}" />
+    <xacro:openarm_require condition="${len(missing_fields) == 0}"
+      message="${'Invalid robot preset: component `%s` must define %s.' % missing_fields[0] if missing_fields else ''}" />
     <xacro:property
       name="enabled_components"
       value="${[name for name in components if name in robot_preset and robot_preset[name]['enabled']]}"
@@ -153,6 +157,9 @@ limitations under the License.
       <xacro:openarm_require condition="${len([j for j in joints if joints[j]['parent'] not in links or joints[j]['child'] not in links]) == 0}" message="${'Component `%s` has a joint referencing an unknown link.' % component}" />
       <xacro:openarm_require condition="${len([j for j in joints if joints[j]['child'] == links[0]]) == 0}" message="${'Root link of `%s` cannot have an internal parent joint.' % component}" />
       <xacro:openarm_require condition="${len([j for j in joints if joints[j]['type'] not in ['fixed', 'revolute', 'continuous', 'prismatic']]) == 0}" message="${'Component `%s` has an unsupported joint type.' % component}" />
+      <xacro:property name="bad_mimics" value="${[(j, joints[j]['mimic'].get('target')) for j in joints if 'mimic' in joints[j] and joints[j]['mimic'].get('target') not in joints]}" lazy_eval="false" />
+      <xacro:openarm_require condition="${len(bad_mimics) == 0}"
+        message="${'Component `%s`: joint `%s` mimics unknown joint `%s`; use a joint key from topology.yaml.' % ((component,) + bad_mimics[0]) if bad_mimics else ''}" />
     </xacro:if>
     <xacro:if value="${index &lt; len(links)}">
       <xacro:openarm_validate_link_ancestry name="${links[index]}" topology="${topology}" component="${component}" />

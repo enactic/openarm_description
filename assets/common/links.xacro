@@ -16,6 +16,7 @@ limitations under the License.
 
   <xacro:include filename="$(find openarm_description)/assets/common/transforms.xacro" />
   <xacro:include filename="$(find openarm_description)/assets/common/collisions.xacro" />
+  <xacro:include filename="$(find openarm_description)/assets/common/validation.xacro" />
 
   <xacro:macro name="openarm_emit_limit" params="limit">
     <limit
@@ -76,6 +77,12 @@ limitations under the License.
 
   <xacro:macro name="openarm_emit_joint" params="joint_name joint_type parent_link child_link joint_origins joint_axes joint_limits reflect_x:=1 reflect_y:=1 reflect_z:=1 source_name:='' origin_override:=none axis_override:=none limit_override:=none mimic_override:=none mirror_limit_sign:=false frame_shift:=none reflect_rotation:=${False}">
     <xacro:property name="source_joint_name" value="${source_name if source_name != '' else joint_name}" />
+    <xacro:openarm_require condition="${origin_override != 'none' or source_joint_name in joint_origins}"
+      message="${'Joint `%s` (key `%s`) is missing from joint/joint_origins.yaml.' % (joint_name, source_joint_name)}" />
+    <xacro:openarm_require condition="${joint_type == 'fixed' or axis_override != 'none' or source_joint_name in joint_axes}"
+      message="${'Joint `%s` (key `%s`) is missing from joint/joint_axes.yaml.' % (joint_name, source_joint_name)}" />
+    <xacro:openarm_require condition="${joint_type not in ['revolute', 'prismatic'] or limit_override != 'none' or source_joint_name in joint_limits}"
+      message="${'%s joint `%s` (key `%s`) is missing from joint/joint_limits.yaml.' % (joint_type.capitalize(), joint_name, source_joint_name)}" />
     <xacro:property name="joint_origin_cfg" value="${origin_override if origin_override != 'none' else joint_origins[source_joint_name]['origin']}" lazy_eval="false" />
     <joint name="${joint_name}" type="${joint_type}">
       <xacro:if value="${frame_shift != 'none'}">
