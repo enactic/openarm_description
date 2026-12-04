@@ -3,6 +3,11 @@ name: openarm-add-component
 description: Add or mount a device in openarm_description from a vendor model, CAD export, or existing component. Use for component YAML, vendor Xacro adapters, assembly presets, and checking the mounted geometry and frames.
 ---
 
+<!--
+Copyright 2026 Enactic, Inc.
+SPDX-License-Identifier: Apache-2.0
+-->
+
 # Add an OpenArm component
 
 ## Choose the change
@@ -34,7 +39,8 @@ Whenever copying or deriving upstream meshes, product URDFs or source-specific c
 - For the default generator, follow `assets/common/components.xacro` when selecting files. It reads `config/struct/{topology,reference_points}.yaml`, `config/link/{visuals,collisions}.yaml` and the selected `config/inertials/<profile>.yaml`. Supply a complete `default` geometry group. A visual-only sensor can use `default: {}` for collision and `{}` for nominal inertials, as B0495 does. These empty maps allow expansion; apply the preset placement rules below when supplying a new assembly.
 - Keep stable local keys (`base_link`, `link1`, `joint1`, …) in topology and cross-references. Use optional `name` for the exported local name and the preset's instance `prefix` for disambiguation. For internal joints supply origins, axes and limits in `config/joint/`; a follower joint's `mimic.target` names the driving joint's local key in topology.
 - Put attachment references on their owning links. Mark frames needed by downstream consumers with `emit: true`. For cameras, distinguish the mechanical mount, the physical sensor center and the optical frame (right/down/forward). Keep available intrinsics with the camera. For grippers, measure TCP position from the mounting datum **and** relative to the fingertips when changing finger geometry.
-- Systems are optional. Leave a device without a system when control is outside the request. For systems in new presets supplied by this workflow, explicitly set `plugin: mock_components/GenericSystem` on **every** system, including arm systems inherited from a copied preset. This also applies to presets outside `example/`: real hardware plugins and parameters are supplied by the downstream package through `hardware_config`. Bind known active joints only when control is needed; a passive accessory or sensor needs no system. Keep motor IDs, CAN settings and real hardware configuration out of the new device setup. An external `hardware_config` replaces preset systems, so verify the preset on its own. Selecting a simulation-only gain or initial pose requires `if_sim: true` on its system, independently of the plugin. Keep simulation-specific dynamics tagged in the component profile. Follow the README for joint gain units; specify `jointN.unit` only for an exception. If control or dynamics values lack a reliable source, leave the optional group empty or unselected. Look for appropriately licensed references or ask the user for data.
+- When copying a preset, keep its existing `systems` entries as written, including any omitted `plugin`. A passive device or a device controlled separately needs no preset system. When adding a system for a new actuated device, set `plugin: mock_components/GenericSystem` explicitly and bind its known active joints. Apply this rule in every preset directory. Prefer to define and implement the device's real hardware plugin in the downstream control repository, or depend on a vendor driver there. Supply its plugin identifier and driver-specific parameters (such as motor IDs and CAN settings) through that repository's `hardware_config`. The description passes these values into the URDF without hardcoding the plugin identifier or parameter names or depending on the driver package. The file's `systems` replace the preset's full system list.
+- Selecting a simulation-only gain or initial pose requires `if_sim: true` on its system, independently of the plugin. Keep simulation-specific dynamics tagged in the component profile. Follow the README for joint gain units; specify `jointN.unit` only for an exception. If control or dynamics values lack a reliable source, leave the optional group empty or unselected. Look for appropriately licensed references or ask the user for data.
 
 ## Mount it
 
@@ -77,7 +83,7 @@ For an adapter that requires options, also pass its `config` mapping to the stan
 
 Check the generated parent/child names, mesh URIs, and installed pose against the source datum. Inspect the mounting surfaces and visual/collision alignment. For a moving device, check the sign, limits and mimic motion at the endpoints and an intermediate position. For a sensor, check the optical axis in the assembled frame. An emitted frame alone does not verify its physical calibration.
 
-For a new preset with systems, repeat the assembly expansion with `ros2_control:=true use_fake_hardware:=false` and no external configuration, then inspect every emitted `ros2_control/hardware/plugin`: each must still be `mock_components/GenericSystem`. The default fake-hardware switch alone can mask an inherited real plugin.
+Compare the copied `systems` entries with the source preset. To check a newly added system, expand with `ros2_control:=true use_fake_hardware:=false` and omit `hardware_config`. Inspect the emitted `<ros2_control>` block by system name. The new device must select `mock_components/GenericSystem`. Inherited systems should resolve as they do in the source preset with the same arguments. If an inherited system already requires an external profile for this expansion, check the new system’s explicit plugin in the preset and its joint bindings in the mock expansion.
 
 From a sourced ROS environment, run `bash test/run.sh "$(mktemp -d)"` at the repository root. It builds in the temporary directory and runs the existing test suite. Explicitly expand any newly added non-default visual or collision group and check its resources.
 
