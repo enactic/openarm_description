@@ -40,12 +40,13 @@ Whenever copying or deriving upstream meshes, product URDFs or source-specific c
 
 List the instance in `robot.components` after its parent. Set `type`, `product`, `enabled`, `inertials`, and `prefix` on its preset entry. Use `config: null` or a mapping of device-specific options. Connect it with `connection.attach_to` (the parent **instance**) and `parent_reference_point` (the parent's **local reference key**). Check for another device already occupying that mount.
 
-Choose the preset directory from the completeness of the delivered device:
+Choose the preset directory by the purpose and completeness of the assembly:
 
-- A single rigid `accessory` or `sensor` may omit inertials. That omission alone does not restrict its preset to `example/`. Physical links of the robot body, base, arms and articulated end effectors need valid mass and inertia for a regular preset. Pure reference frames carry no physical mass. Check positive mass, COM and tensor frame, positive principal moments and the inertia triangle inequalities.
-- Estimate missing inertials from open CAD or other licensed sources only when explicitly requested. If a source-based estimate would fill a gap, ask the user for approval before making it. Record the asset revision, license, material or mass assumptions, and frame used; identify estimated values separately from measurements. Otherwise request data or keep the incomplete assembly under `presets/example/`.
-- Placeholder visuals or missing collision geometry still put a new preset under `presets/example/`, including for a rigid accessory or sensor. A verified primitive collision shape counts. Identify the gaps and correct erroneous inertials before treating a device as complete.
-- For a complete device, place the assembly under the corresponding arm family (such as `presets/v2/`) or create a suitable `presets/<family>/` folder. An explicitly requested example still belongs under `example/`. Pass the full `<family>/<name>` to the public entry.
+- Use `presets/example/` for a requested example or an assembly with placeholder visuals.
+- A single rigid `sensor` or `accessory` may omit inertials, collision geometry, or both in a regular preset. For other physical components, use `example/` while required inertia or collision data is missing. For body, base, arm and articulated end-effector links, check positive mass, COM and tensor frame, positive principal moments, and the inertia triangle inequalities. Pure reference frames carry no physical mass.
+- Estimate missing inertials from licensed sources only when the user requests or approves it. Record the source revision, license, material or mass assumptions, and reference frame. Identify estimates separately from measurements.
+- A box or another verified primitive can adequately represent a link. If an articulated component uses primitives throughout and most moving links each have just one primitive, check the fit against the physical shapes and consider `example/`. If the intended collision fidelity is unclear, ask the user before classifying the preset.
+- For a regular assembly, prefer the existing arm family (`presets/v1/` or `presets/v2/`). A different gripper, sensor or base can stay in that family, as in `presets/v2/cell_bimanual.yaml`. Create `presets/<family>/` when the assembly will be maintained as a distinct product family or fits none of the existing families. Include a new family in preset test discovery. Pass `<family>/<name>` to the public entry.
 
 For example, trace `secondary_arm_end_effector_camera` in `presets/v2/default_bimanual.yaml`: the parent gripper supplies `camera_mount_point`; the B0495 supplies its base link and optical frame.
 
