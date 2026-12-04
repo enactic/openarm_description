@@ -19,7 +19,7 @@ except ImportError as exc:
     sys.exit(2)
 
 
-def primitives(path):
+def primitives(path, errors):
     """Yield triangle coordinates, authored normals and the local-to-metre matrix."""
     if path.suffix.lower() == '.stl':
         from trimesh.exchange.stl import load_stl
@@ -38,13 +38,16 @@ def primitives(path):
     doc = collada.Collada(str(path))
     unit = doc.assetInfo.unitmeter
     unit = 1.0 if unit is None else unit
-    print(f'DAE unit={unit} m, up_axis={doc.assetInfo.upaxis}')
+    # pycollada defaults absent or invalid declarations to Y_UP.
+    axis = doc.xmlnode.findtext(doc.tag('asset') + '/' + doc.tag('up_axis'))
+    axis = axis.strip() if axis else '(missing)'
+    print(f'DAE unit={unit} m, up_axis={axis}')
+    if axis != 'Z_UP':
+        errors.append(
+            f'DAE requires explicit <up_axis>Z_UP</up_axis>; found {axis}')
     if doc.scene is None or not np.isfinite(unit) or unit <= 0:
         raise ValueError(
             'expected an active DAE scene and a positive length unit')
-    if doc.assetInfo.upaxis != 'Z_UP':
-        print(f'WARN DAE declares {doc.assetInfo.upaxis}; RViz ignores up_axis. '
-              'Check the mesh orientation in viewers that apply it.')
     for index, instance in enumerate(doc.scene.objects('geometry')):
         matrix = np.array(instance.matrix, dtype=float, copy=True)
         matrix[:3] *= unit
@@ -122,7 +125,8 @@ def check(args):
         raise ValueError('invalid URDF scale (zero or non-finite)')
     print(f'URDF scale={scale.tolist()}')
     parts, bounds, warnings = {}, [], []
-    for name, triangles, normals, matrix in primitives(args.mesh):
+    errors = []
+    for name, triangles, normals, matrix in primitives(args.mesh, errors):
         if not len(triangles) or not np.isfinite(triangles).all():
             raise ValueError(f'{name}: empty or non-finite geometry')
         linear = matrix[:3, :3]
@@ -162,7 +166,9 @@ def check(args):
             np.concatenate(group), args.role != 'visual', strict))
     for message in warnings:
         print(('FAIL ' if strict else 'WARN ') + message)
-    return int(strict and bool(warnings))
+    for message in errors:
+        print('FAIL ' + message)
+    return int(bool(errors) or (strict and bool(warnings)))
 
 
 if __name__ == '__main__':
