@@ -171,6 +171,8 @@ In the ZED camera example, the [wrapper](assets/sensor/zed/urdf_wrapper/openarm_
 
 ## Development
 
+To add a device or mount an existing one in a preset, follow the [OpenArm component integration skill](.agents/skills/openarm-add-component/SKILL.md). It covers component layout, upstream asset licensing, mesh checks and previewing the assembled model.
+
 See [dev/README.md](dev/README.md) for how to test and release.
 
 ## Related links
