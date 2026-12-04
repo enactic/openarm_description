@@ -131,6 +131,8 @@ def test_control_joints_follow_model_names_and_enabled_components():
     arm_joints = data['arm']['struct/topology.yaml']['joints']
     arm_joints['joint7']['name'] = 'wrist'
     selection = spec['systems']['fixture_system']['components']['arm']
+    selection['init_pos'] = 'start'
+    data['arm']['control/initial_positions.yaml'] = {'start': {'joint7': 0.25}}
     selection['joints'].reverse()
     selection['idx'].reverse()
     assert not support.assemble(
@@ -155,6 +157,11 @@ def test_control_joints_follow_model_names_and_enabled_components():
                             if spec[component]['enabled'] for name, idx in zip(selected['joints'], selected['idx'])}
         actual_indices = {joint.get('name'): int(joint.find("param[@name='idx']").text)
                           for joint in robot.findall('ros2_control/joint')}
+        for joint in robot.findall('ros2_control/joint'):
+            initial = joint.find(
+                "state_interface[@name='position']/param[@name='initial_value']")
+            assert float(initial.text) == (
+                0.25 if joint.get('name') == 'drive_wrist' else 0.0)
         assert actual_indices == expected_indices
         assert list(actual_indices.values()) == sorted(
             expected_indices.values())

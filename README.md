@@ -99,6 +99,8 @@ systems:
 | `control_gains` | joint parameters named as in `control/control_gains.yaml`, for example `kp` and `kd` |
 | `joint_params` | joint parameters; each list holds one scalar per listed joint, and `null` skips that joint |
 
+Both preset systems and external systems use the component's `init_pos` group to populate the position state interface's `initial_value`. Omitted joints and components without a selected group start with a declared value of zero. Each hardware plugin determines how it uses this value.
+
 A group in `control_gains.yaml` or `initial_positions.yaml` can set `if_sim: true` alongside its joint entries. Selecting it requires `if_sim: true` on the same system. Unmarked groups are available to all systems. In `joint_dynamics.yaml`, the same flag records the intended use of a component profile.
 
 Gain units default to the joint coordinate: `kp` and `kd` use `N*m/rad` and `N*m*s/rad` for rotational joints, or `N/m` and `N*s/m` for prismatic joints.

@@ -135,11 +135,10 @@ limitations under the License.
       <xacro:openarm_load_control_profiles components="${components}" system="${control}"
         descriptions="${component_descriptions}" out_name="control_profiles" />
       <xacro:property name="joint_parameters" value="${None}" lazy_eval="false" />
-      <xacro:property name="initial_positions" value="${None}" lazy_eval="false" />
+      <xacro:openarm_load_control_profiles components="${components}" system="${control}" descriptions="${component_descriptions}"
+        file="control/initial_positions.yaml" selector="init_pos" out_name="position_profiles" />
+      <xacro:property name="initial_positions" value="${[python.float(position_profiles[name].get(joint, 0.0)) for idx, name, joint in ordered_bindings]}" lazy_eval="false" />
       <xacro:if value="${external}">
-        <xacro:openarm_load_control_profiles components="${components}" system="${control}" descriptions="${component_descriptions}"
-          file="control/initial_positions.yaml" selector="init_pos" out_name="position_profiles" />
-        <xacro:property name="initial_positions" value="${[python.float(position_profiles[name].get(joint, 0.0)) for idx, name, joint in ordered_bindings]}" lazy_eval="false" />
         <!-- joint_params maps a parameter name to one value per listed joint. -->
         <xacro:property name="extras" value="${dict([(name, selection[name].get('joint_params') or dict()) for name in components])}" lazy_eval="false" />
         <xacro:openarm_require
