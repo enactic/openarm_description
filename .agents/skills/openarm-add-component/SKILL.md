@@ -54,7 +54,7 @@ For example, trace `secondary_arm_end_effector_camera` in `presets/v2/default_bi
 
 ## Check new meshes
 
-Run [scripts/check_mesh.py](scripts/check_mesh.py) on each new or modified referenced DAE or STL. Pass the actual scale from the expanded URDF and, when known, the expected longest dimension in metres. The script reports dimensions using DAE scene transforms and declared units; compare the result with the actual consumer and a known CAD dimension. Mirroring is intentional for some instances.
+Run [scripts/check_mesh.py](scripts/check_mesh.py) on each new or modified referenced DAE or STL. Pass the actual scale from the expanded URDF and, when known, the expected longest dimension in metres. For DAE, the checker applies node transforms and declared units. It follows RViz by ignoring `up_axis` when measuring and warns if the declaration differs from `Z_UP`. Compare the result with a known CAD dimension. Mirroring is intentional for some instances.
 
 ```bash
 uv run .agents/skills/openarm-add-component/scripts/check_mesh.py visual "$mesh" --scale 0.001 0.001 0.001

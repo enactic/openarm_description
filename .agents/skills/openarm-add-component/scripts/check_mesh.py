@@ -42,14 +42,11 @@ def primitives(path):
     if doc.scene is None or not np.isfinite(unit) or unit <= 0:
         raise ValueError(
             'expected an active DAE scene and a positive length unit')
-    # Express the declared source up-axis in the ROS Z-up convention before URDF scale.
-    basis = np.eye(4)
-    if doc.assetInfo.upaxis == 'Y_UP':
-        basis = trimesh.transformations.rotation_matrix(np.pi / 2, [1, 0, 0])
-    elif doc.assetInfo.upaxis == 'X_UP':
-        basis = trimesh.transformations.rotation_matrix(-np.pi / 2, [0, 1, 0])
+    if doc.assetInfo.upaxis != 'Z_UP':
+        print(f'WARN DAE declares {doc.assetInfo.upaxis}; RViz ignores up_axis. '
+              'Check the mesh orientation in viewers that apply it.')
     for index, instance in enumerate(doc.scene.objects('geometry')):
-        matrix = basis @ instance.matrix
+        matrix = np.array(instance.matrix, dtype=float, copy=True)
         matrix[:3] *= unit
         for part in instance.original.primitives:
             if not isinstance(part, collada.triangleset.TriangleSet):
@@ -106,7 +103,8 @@ def topology(triangles, collision, strict):
             bad.append('duplicate faces')
         try:
             hull = ConvexHull(points)
-            if not np.isclose(volumes.sum(), hull.volume, rtol=1e-8, atol=0):
+            # Float32 STL vertices can shift nearly coplanar hull facets.
+            if not np.isclose(volumes.sum(), hull.volume, rtol=1e-6, atol=0):
                 bad.append('signed volume differs from convex hull')
         except QhullError:
             bad.append('no three-dimensional convex hull')
