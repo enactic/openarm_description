@@ -24,12 +24,10 @@ A preset is a YAML file under `presets/` that lists the components of a robot an
 | --- | --- |
 | `v2/default_bimanual` | OpenArm 2.0 body, both arms with pinch grippers and the body camera (default) |
 | `v2/cell_bimanual` | OpenArm Cell with its lifter, both arms with pinch grippers and the body camera |
-| `v2/left_arm`, `v2/right_arm` | One OpenArm 2.0 arm |
 | `v2/left_arm_with_pinch_gripper`, `v2/right_arm_with_pinch_gripper` | One OpenArm 2.0 arm with a pinch gripper |
 | `v1/default_bimanual` | OpenArm 1.0 body and both arms with parallel-link grippers |
 | `v1/default_single` | One OpenArm 1.0 arm with a parallel-link gripper |
-| `v1/left_arm`, `v1/right_arm` | One OpenArm 1.0 arm |
-| `v1/left_arm_with_parallel_link`, `v1/right_arm_with_parallel_link` | One OpenArm 1.0 arm with a parallel-link gripper |
+| `v1/left_arm_with_parallel_link` | Left OpenArm 1.0 arm with a parallel-link gripper |
 
 To describe your own robot, copy a preset to a new file in the same directory, edit it and pass its name as `robot_preset`.
 
@@ -138,6 +136,10 @@ xacro $(ros2 pkg prefix openarm_description)/share/openarm_description/urdf/comp
 An optional `config/preview.yaml` in the component directory is read only by the launch preview: `view` sets the initial RViz view and `config` is the default component config when `config:=` is not given (example: [ZED](assets/sensor/zed/config/preview.yaml)). Presets never read it.
 
 ## Compatibility with earlier versions
+
+To preview a bare arm, use `component:=arm/openarm_v1.0` or `component:=arm/openarm_v2.0` with the display launch or the [single-component Xacro entry](#single-components). These replace the `v1/left_arm`, `v1/right_arm`, `v2/left_arm` and `v2/right_arm` preview presets. The standalone model uses the component's native joint names and handedness. Use a custom preset for a mirrored bare arm, side-specific names or a control system.
+
+For the V1 right arm with the parallel gripper, use `v1/default_single` in place of `v1/right_arm_with_parallel_link`. Downstream configurations should use the `openarm_` prefix, the `openarm_hardware_interface` system and the `can_interface` argument for this preset.
 
 The presets moved from `assets/robot/openarm_v*/config/robot_presets/` to `presets/v1/` and `presets/v2/`. The previous preset directories are symbolic links to the new ones. The V1/V2 Xacro entry points remain at their previous paths.
 
