@@ -264,7 +264,7 @@ joints:
       offset: 0
 ```
 
-Every other file refers to links and joints by their **keys** (`base_link`, `link1`, `joint2`, …). `name` only changes the name written to the URDF, after the preset `prefix`. With `prefix: openarm_right_`, `joint2` becomes `openarm_right_finger_joint1`.
+Every other file refers to links and joints by their **keys** (`base_link`, `link1`, `joint2`, …). `name` only changes the name written to the URDF, after the preset `prefix`. With the `openarm_` prefix in `v1/default_single`, `joint2` becomes `openarm_finger_joint1`.
 
 ### Joint files
 
@@ -274,7 +274,7 @@ For revolute and prismatic joints, provide limits in the component file or a pre
 
 ### Mounting and control
 
-Mount the gripper in a preset as in step 5. Here we copy `v1/right_arm_with_parallel_link` and change `product: parallel_link` to `product: my_gripper`.
+Mount the gripper in a preset as in step 5. Here we copy `v1/default_single` and change `product: parallel_link` to `product: my_gripper`.
 
 That preset already binds the gripper's `joint2` in its `systems` section. If your part has different joint keys, update the binding, or remove the part from `systems` if it is not controlled through this robot description. A system that names an unknown joint fails with a message identifying the system, instance and joint key. See [ros2_control](ros2-control.md) for the `systems` format.
 

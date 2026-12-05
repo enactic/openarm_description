@@ -24,12 +24,10 @@ A preset is a YAML file under `presets/` that lists the components of a robot an
 | --- | --- |
 | `v2/default_bimanual` | OpenArm 2.0 body, both arms with pinch grippers and the body camera (default) |
 | `v2/cell_bimanual` | OpenArm Cell with its lifter, both arms with pinch grippers and the body camera |
-| `v2/left_arm`, `v2/right_arm` | One OpenArm 2.0 arm |
 | `v2/left_arm_with_pinch_gripper`, `v2/right_arm_with_pinch_gripper` | One OpenArm 2.0 arm with a pinch gripper |
 | `v1/default_bimanual` | OpenArm 1.0 body and both arms with parallel-link grippers |
 | `v1/default_single` | One OpenArm 1.0 arm with a parallel-link gripper |
-| `v1/left_arm`, `v1/right_arm` | One OpenArm 1.0 arm |
-| `v1/left_arm_with_parallel_link`, `v1/right_arm_with_parallel_link` | One OpenArm 1.0 arm with a parallel-link gripper |
+| `v1/left_arm_with_parallel_link` | Left OpenArm 1.0 arm with a parallel-link gripper |
 
 To describe your own robot, copy a preset to a new file in the same directory, edit it and pass its name as `robot_preset`.
 

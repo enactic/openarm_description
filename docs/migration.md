@@ -12,3 +12,9 @@ rm -rf build/openarm_description install/openarm_description
 colcon build --packages-select openarm_description --symlink-install
 source install/setup.bash
 ```
+
+## Single-arm presets
+
+To preview a bare arm, use `component:=arm/openarm_v1.0` or `component:=arm/openarm_v2.0` with the display launch or the [single-component Xacro entry](usage.md#single-components). These replace the `v1/left_arm`, `v1/right_arm`, `v2/left_arm` and `v2/right_arm` preview presets. The standalone model uses the component's native joint names and handedness. Use a custom preset for a mirrored bare arm, side-specific names or a control system.
+
+For the V1 right arm with the parallel gripper, use `v1/default_single` in place of `v1/right_arm_with_parallel_link`. Downstream configurations should use the `openarm_` prefix, the `openarm_hardware_interface` system and the `can_interface` argument for this preset.

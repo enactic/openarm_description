@@ -50,7 +50,7 @@ Rules checked when the preset is expanded:
 | --- | --- | --- | --- | --- |
 | `type` | yes | string | | One of `arm`, `body`, `end_effector`, `sensor`, `accessory`. With `product`, selects `assets/<type>/<product>/`. See [Components](components.md). |
 | `product` | yes | string | | Directory name under `assets/<type>/`. |
-| `enabled` | yes | bool | | `false` keeps the entry but does not build it. Nothing may attach to a disabled instance. The single-arm presets use this to keep unused entries, for example `secondary_arm` in `v2/right_arm`. |
+| `enabled` | yes | bool | | `false` keeps the entry but does not build it. Nothing may attach to a disabled instance. The single-arm presets use this to keep unused entries, for example `secondary_arm` in `v2/right_arm_with_pinch_gripper`. |
 | `config` | yes | mapping or `null` | | Options passed to the component. Use `null` for components that take none. Only components with their own Xacro read it, for example `sensor/zed`: `config: {camera_name: openarm_body_zed, camera_model: zedm}`. |
 | `inertials` | for YAML components | string | | Profile name: reads `config/inertials/<name>.yaml`. Every shipped product has `nominal`. Components with their own Xacro may ignore it (`body_camera` in `v2/default_bimanual` omits it). |
 | `prefix` | no | string | `""` | Prepended to every link, joint and emitted reference-frame name of this instance. It must keep names unique across the robot; a collision fails with ``link name `...` is produced by `A` and `B` ``. |
@@ -199,15 +199,10 @@ Rendered by [`dev/render_previews.py`](../dev/README.md#how-to-render-preview-im
 | --- | --- |
 | <img src="images/presets/v1/default_bimanual.png" width="320" alt="v1/default_bimanual"> | `v1/default_bimanual` |
 | <img src="images/presets/v1/default_single.png" width="320" alt="v1/default_single"> | `v1/default_single` |
-| <img src="images/presets/v1/left_arm.png" width="320" alt="v1/left_arm"> | `v1/left_arm` |
 | <img src="images/presets/v1/left_arm_with_parallel_link.png" width="320" alt="v1/left_arm_with_parallel_link"> | `v1/left_arm_with_parallel_link` |
-| <img src="images/presets/v1/right_arm.png" width="320" alt="v1/right_arm"> | `v1/right_arm` |
-| <img src="images/presets/v1/right_arm_with_parallel_link.png" width="320" alt="v1/right_arm_with_parallel_link"> | `v1/right_arm_with_parallel_link` |
 | <img src="images/presets/v2/cell_bimanual.png" width="320" alt="v2/cell_bimanual"> | `v2/cell_bimanual` |
 | <img src="images/presets/v2/default_bimanual.png" width="320" alt="v2/default_bimanual"> | `v2/default_bimanual` |
-| <img src="images/presets/v2/left_arm.png" width="320" alt="v2/left_arm"> | `v2/left_arm` |
 | <img src="images/presets/v2/left_arm_with_pinch_gripper.png" width="320" alt="v2/left_arm_with_pinch_gripper"> | `v2/left_arm_with_pinch_gripper` |
-| <img src="images/presets/v2/right_arm.png" width="320" alt="v2/right_arm"> | `v2/right_arm` |
 | <img src="images/presets/v2/right_arm_with_pinch_gripper.png" width="320" alt="v2/right_arm_with_pinch_gripper"> | `v2/right_arm_with_pinch_gripper` |
 
 With `emit_grasp_frame:=true`, `v2/default_bimanual` also has a `grasp_frame` on each pinch gripper (red, green, blue: x, y, z):
