@@ -36,7 +36,30 @@ if(BUILD_TESTING)
   ament_add_pytest_test(model_contracts test TIMEOUT 180)
 endif()
 
-foreach(install_dir assets launch presets rviz scripts)
+# Exclude each product's documentation previews by their asset-relative directory.
+# Textures in vendor image directories are runtime assets.
+file(
+  GLOB component_previews CONFIGURE_DEPENDS
+  RELATIVE "${CMAKE_CURRENT_SOURCE_DIR}/assets"
+  "${CMAKE_CURRENT_SOURCE_DIR}/assets/*/*/.preview")
+set(preview_excludes)
+foreach(preview IN LISTS component_previews)
+  list(
+    APPEND
+    preview_excludes
+    PATTERN
+    "${preview}"
+    EXCLUDE
+    PATTERN
+    "${preview}/*"
+    EXCLUDE)
+endforeach()
+install(
+  DIRECTORY assets
+  DESTINATION share/${PROJECT_NAME}
+  ${preview_excludes})
+
+foreach(install_dir launch presets rviz scripts)
   if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/${install_dir}")
     install(DIRECTORY ${install_dir} DESTINATION share/${PROJECT_NAME})
   endif()
