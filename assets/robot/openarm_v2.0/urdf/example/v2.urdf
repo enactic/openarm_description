@@ -363,13 +363,13 @@ limitations under the License.
     </visual>
   </link>
   <joint name="openarm_left_camera_base_link_mount_joint" type="fixed">
-    <origin rpy="2.76630289465212 0.21158515473039968 -0.08254745346156953" xyz="0.026593750844691316 0.03152265403793905 -0.06765249928748707"/>
+    <origin rpy="2.76630289465212 0.21158515473039968 -0.08254745346156953" xyz="0.025805634973858804 0.0302992910802171 -0.0708394678624522"/>
     <parent link="openarm_left_ee_base_link"/>
     <child link="openarm_left_camera_base_link"/>
   </joint>
   <link name="openarm_left_camera_optical_frame"/>
   <joint name="openarm_left_camera_optical_frame_joint" type="fixed">
-    <origin rpy="0.0 0.0 1.5707963267948966" xyz="0.0 0.0 0.037153506075352935"/>
+    <origin rpy="0.0 0.0 1.5707963267948966" xyz="0.0 0.0 0.033650006075352935"/>
     <parent link="openarm_left_camera_base_link"/>
     <child link="openarm_left_camera_optical_frame"/>
   </joint>
@@ -652,13 +652,13 @@ limitations under the License.
     </visual>
   </link>
   <joint name="openarm_right_camera_base_link_mount_joint" type="fixed">
-    <origin rpy="-2.76630289465212 0.21158515473039968 0.08254745346156953" xyz="0.026593750844691316 -0.03152265403793905 -0.06765249928748707"/>
+    <origin rpy="-2.76630289465212 0.21158515473039968 0.08254745346156953" xyz="0.025805634973858804 -0.0302992910802171 -0.0708394678624522"/>
     <parent link="openarm_right_ee_base_link"/>
     <child link="openarm_right_camera_base_link"/>
   </joint>
   <link name="openarm_right_camera_optical_frame"/>
   <joint name="openarm_right_camera_optical_frame_joint" type="fixed">
-    <origin rpy="0.0 0.0 1.5707963267948966" xyz="0.0 0.0 0.037153506075352935"/>
+    <origin rpy="0.0 0.0 1.5707963267948966" xyz="0.0 0.0 0.033650006075352935"/>
     <parent link="openarm_right_camera_base_link"/>
     <child link="openarm_right_camera_optical_frame"/>
   </joint>

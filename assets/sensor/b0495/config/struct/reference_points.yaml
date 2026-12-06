@@ -12,6 +12,7 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# base_link: intersection of the CAD sensor centerline and the rear mounting face.
 # Optical center: CAD camera_center + 16 mm along the lens axis (base_link +Z).
 # Optical axes: image right/down/forward.
 camera_center:
@@ -20,7 +21,7 @@ camera_center:
   origin:
     x: 0.0
     y: 0.0
-    z: 0.021153506075352935
+    z: 0.017650006075352935
     roll: 0.0
     pitch: 0.0
     yaw: 0.0
@@ -30,7 +31,7 @@ camera_optical_frame:
   origin:
     x: 0.0
     y: 0.0
-    z: 0.037153506075352935
+    z: 0.033650006075352935
     roll: 0.0
     pitch: 0.0
     yaw: 1.5707963267948966
