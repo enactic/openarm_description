@@ -246,8 +246,11 @@ def test_geometry_groups_follow_input_geometry():
         mesh='package://fixture_meshes/detail.stl', scale=dict(x=2, y=3, z=4)))
     data['link/visuals.yaml'] = dict(
         default=dict(root=visual, extra=visual), detail=dict(root=alternate))
+    sets = dict(
+        root=dict(pair=boxes, simple=boxes[1]), extra=dict(simple=boxes[0]))
+    data['link/collision_sets.yaml'] = sets
     data['link/collisions.yaml'] = dict(
-        default=dict(root=boxes, extra=boxes[0]), simple=dict(root=boxes[1]))
+        default=dict(root='pair', extra='simple'), simple=dict(root='simple'))
     spec = preset(unit=component())
     for visual_group, collision_group in ((None, None), ('default', 'default'),
                                           ('detail', 'default'), ('default', 'simple'), ('detail', 'simple')):
@@ -266,8 +269,8 @@ def test_geometry_groups_follow_input_geometry():
         assert (robot.find("link[@name='unit_extra']/visual")
                 is not None) == ('extra' in selected)
         selected = data['link/collisions.yaml'][collision_group or 'default']
-        expected = selected['root'] if isinstance(
-            selected['root'], list) else [selected['root']]
+        entries = sets['root'][selected['root']]
+        expected = entries if isinstance(entries, list) else [entries]
         generated = robot.findall("link[@name='unit_root']/collision")
         assert len(generated) == len(expected)
         for item, source in zip(generated, expected):
@@ -281,6 +284,11 @@ def test_geometry_groups_follow_input_geometry():
         spec['unit'][kind] = 'missing'
         with pytest.raises(xacro.XacroException, match=f'unknown {kind} group'):
             assemble(spec, {'unit': data})
+    spec['unit'].update(visuals='default', collisions='default')
+    # A set defined on root cannot be selected for extra.
+    data['link/collisions.yaml']['default']['extra'] = 'pair'
+    with pytest.raises(xacro.XacroException, match='unknown collision set'):
+        assemble(spec, {'unit': data})
 
 
 @pytest.mark.parametrize('error', ['joint_parent', 'mount_reference', 'parent_selectors'])

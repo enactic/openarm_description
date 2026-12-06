@@ -13,59 +13,7 @@
 # limitations under the License.
 
 default:
-  base_link:
-    origin:
-      x: -0.5585
-      y: 0.0
-      z: 0.0
-      roll: 0.0
-      pitch: 1.5707963267948966
-      yaw: 0.0
-    geometry:
-      mesh: package://openarm_description/assets/end_effector/parallel_link/meshes/collision/link7.stl
-      scale:
-        x: 0.001
-        y: 0.001
-        z: 0.001
-  link1:
-    origin:
-      x: 0.0
-      y: 0.0
-      z: -0.6586
-      roll: 0.0
-      pitch: 0.0
-      yaw: 0.0
-    geometry:
-      mesh: package://openarm_description/assets/end_effector/parallel_link/meshes/collision/hand.stl
-      scale:
-        x: 0.001
-        y: 0.001
-        z: 0.001
-  link3:
-    origin:
-      x: 0.0
-      y: -0.05
-      z: -0.673001
-      roll: 0.0
-      pitch: 0.0
-      yaw: 0.0
-    geometry:
-      mesh: package://openarm_description/assets/end_effector/parallel_link/meshes/collision/finger.stl
-      scale:
-        x: 0.001
-        y: 0.001
-        z: 0.001
-  link2:
-    origin:
-      x: 0.0
-      y: 0.05
-      z: -0.673001
-      roll: 0.0
-      pitch: 0.0
-      yaw: 3.141592653589793
-    geometry:
-      mesh: package://openarm_description/assets/end_effector/parallel_link/meshes/collision/finger.stl
-      scale:
-        x: 0.001
-        y: 0.001
-        z: 0.001
+  base_link: single
+  link1: single
+  link3: single
+  link2: single
