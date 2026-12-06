@@ -7,6 +7,15 @@ Reference points: `grasp_frame`, `camera_mount_point`.
 
 Preview it with `ros2 launch openarm_description display_openarm.launch.py component:=end_effector/pinch_gripper`. The file formats are described in [Components](../../../docs/components.md).
 
+## Reference frames
+
+<img src=".preview/reference_frames.png" width="560" alt="Numbered reference frames">
+
+Gold arrows show the mounting normals.
+
+1. `grasp_frame`
+2. `camera_mount_point` · `+Z`
+
 ## Link previews
 
 | Appearance | Collision · oblique | Collision · opposite |

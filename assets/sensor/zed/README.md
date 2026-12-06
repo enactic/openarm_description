@@ -7,6 +7,13 @@ The model comes from the `zed_description` package; pass `camera_model` (and opt
 
 Preview it with `ros2 launch openarm_description display_openarm.launch.py component:=sensor/zed`. The file formats are described in [Components](../../../docs/components.md).
 
+## Reference frames
+
+<img src=".preview/reference_frames.png" width="560" alt="Numbered reference frames">
+
+1. `zed_left_camera_frame_optical`
+2. `zed_right_camera_frame_optical`
+
 ## Link previews
 
 | Appearance | Collision · oblique | Collision · opposite |

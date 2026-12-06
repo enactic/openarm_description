@@ -7,6 +7,16 @@ Reference points: `ee_mount_point`.
 
 Preview it with `ros2 launch openarm_description display_openarm.launch.py component:=arm/openarm_v1.0`. The file formats are described in [Components](../../../docs/components.md).
 
+## Reference frames
+
+| Detail areas | Reference frames |
+| --- | --- |
+| <img src=".preview/reference_frames_locator.png" width="350" alt="Detail areas in the component overview"> | <img src=".preview/reference_frames.png" width="420" alt="Numbered reference frames"> |
+
+Gold arrows show the mounting normals.
+
+1. `ee_mount_point` · `+Y`
+
 ## Link previews
 
 | Appearance | Collision · oblique | Collision · opposite |

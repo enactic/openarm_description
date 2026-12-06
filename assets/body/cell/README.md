@@ -7,6 +7,20 @@ Reference points: `left_arm_mount_point`, `right_arm_mount_point`, `lifter_camer
 
 Preview it with `ros2 launch openarm_description display_openarm.launch.py component:=body/cell`. The file formats are described in [Components](../../../docs/components.md).
 
+## Reference frames
+
+| Detail areas | Reference frames |
+| --- | --- |
+| <img src=".preview/reference_frames_locator.png" width="350" alt="Detail areas in the component overview"> | <img src=".preview/reference_frames.png" width="420" alt="Numbered reference frames"> |
+
+Gold arrows show the mounting normals.
+
+1. `left_arm_mount_point` · `+Y`
+2. `right_arm_mount_point` · `-Y`
+3. `lifter_camera_mount_point` · `+X`
+4. `arm_origin`
+5. `ceiling_camera_mount_point` · `+Z`
+
 ## Link previews
 
 | Appearance | Collision · oblique | Collision · opposite |

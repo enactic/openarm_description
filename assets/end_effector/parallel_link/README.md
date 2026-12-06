@@ -7,6 +7,12 @@ Reference points: `hand_tcp`.
 
 Preview it with `ros2 launch openarm_description display_openarm.launch.py component:=end_effector/parallel_link`. The file formats are described in [Components](../../../docs/components.md).
 
+## Reference frames
+
+<img src=".preview/reference_frames.png" width="560" alt="Numbered reference frames">
+
+1. `hand_tcp`
+
 ## Link previews
 
 | Appearance | Collision · oblique | Collision · opposite |
