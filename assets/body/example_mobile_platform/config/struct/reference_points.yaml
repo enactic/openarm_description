@@ -24,6 +24,7 @@ arm_origin:
     yaw: 0.0
 left_arm_mount_point:
   parent: link9
+  outward_axis: +y
   emit: false
   origin:
     x: 0.0
@@ -34,6 +35,7 @@ left_arm_mount_point:
     yaw: 0.0
 right_arm_mount_point:
   parent: link9
+  outward_axis: -y
   emit: false
   origin:
     x: 0.0
@@ -44,6 +46,7 @@ right_arm_mount_point:
     yaw: 0.0
 column_top_mount_point:
   parent: link9
+  outward_axis: +z
   emit: true
   origin:
     x: 0.0

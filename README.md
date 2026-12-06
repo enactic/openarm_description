@@ -162,6 +162,8 @@ The preset's `config` field is a mapping of component-specific parameters, or `n
 
 By default a component needs no Xacro. Its links, joints, meshes and inertials are generated from the YAML files in its `config/` directory, and it is attached to its parent with a fixed mounting joint.
 
+A component exposes the frames that other components attach to in `config/struct/reference_points.yaml`. A mounting reference point also records `outward_axis`: the axis of its frame that points from the parent's mating surface into the mounted component, one of `+x`, `-x`, `+y`, `-y`, `+z` or `-z`. For example, `body/v2.0` declares `+y` on `left_arm_mount_point` and `-y` on `right_arm_mount_point`, and `arm/openarm_v2.0` declares `-z` on `ee_mount_point`. A spacer or adapter inserted at that point extends along this axis. Expansion ignores the field; the model tests require it on every reference point a shipped preset mounts on.
+
 A component that cannot be described this way, such as a third-party model, keeps its own Xacro in its directory and adds a `component.xacro` file under `urdf/` (example: [ZED cam](assets/sensor/zed/urdf/component.xacro), [pinch_gripper](assets/end_effector/pinch_gripper/urdf/component.xacro)) as the entry point that connects it to the assembly. The entry point is found automatically and needs no registration. It defines one or both of these macros; a macro it does not define keeps the default behavior:
 
 | Macro | Parameters | What it must do |

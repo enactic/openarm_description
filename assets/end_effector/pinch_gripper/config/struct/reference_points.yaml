@@ -36,6 +36,7 @@ grasp_frame:
 
 camera_mount_point:
   parent: base_link
+  outward_axis: +z
   emit: false
   origin:
     x: 0.0708394678624522

@@ -49,3 +49,25 @@ def test_shipped_presets_expand_and_resolve_resources():
                         ).is_file(), (version, name, mesh.attrib)
             elif uri.scheme in ('', 'file'):
                 assert Path(uri.path).is_file(), (version, name, mesh.attrib)
+
+
+def test_shipped_mount_points_declare_outward_axis():
+    axes = {sign + axis for sign in '+-' for axis in 'xyz'}
+    references = {}
+    for path in (ROOT/'assets').glob('*/*/config/struct/reference_points.yaml'):
+        component = '/'.join(path.parts[-5:-3])
+        for key, reference in (yaml.safe_load(path.read_text()) or {}).items():
+            references[component, key] = reference
+            if 'outward_axis' in reference:
+                assert reference['outward_axis'] in axes, (component, key)
+    for path in (ROOT/'presets').glob('*/*.yaml'):
+        preset = yaml.safe_load(path.read_text())
+        for name in preset['robot']['components']:
+            connection = preset[name].get('connection') or {}
+            if connection.get('parent_reference_point'):
+                parent = preset[connection['attach_to']]
+                key = (f"{parent['type']}/{parent['product']}",
+                       connection['parent_reference_point'])
+                if key in references:
+                    assert 'outward_axis' in references[key], (
+                        path.name, name, key)
