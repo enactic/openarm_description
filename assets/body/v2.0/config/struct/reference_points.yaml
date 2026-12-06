@@ -14,6 +14,7 @@
 
 left_arm_mount_point:
   parent: base_link
+  outward_axis: +y
   origin:
     x: 0.0
     y: 0.030
@@ -36,6 +37,7 @@ left_arm_mount_point:
 
 right_arm_mount_point:
   parent: base_link
+  outward_axis: -y
   origin:
     x: 0.0
     y: -0.030
@@ -70,6 +72,7 @@ arm_origin:
 
 camera_mount_point:
   parent: base_link
+  outward_axis: +x
   emit: true
   origin:
     x: 0.03

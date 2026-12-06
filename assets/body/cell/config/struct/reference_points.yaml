@@ -14,6 +14,7 @@
 
 left_arm_mount_point:
   parent: link1
+  outward_axis: +y
   emit: false
   origin:
     x: 0.0
@@ -24,6 +25,7 @@ left_arm_mount_point:
     yaw: 0.0
 right_arm_mount_point:
   parent: link1
+  outward_axis: -y
   emit: false
   origin:
     x: 0.0
@@ -34,6 +36,7 @@ right_arm_mount_point:
     yaw: 0.0
 lifter_camera_mount_point:
   parent: link1
+  outward_axis: +x
   emit: true
   origin:
     x: 0.03
@@ -55,6 +58,7 @@ arm_origin:
 
 ceiling_camera_mount_point:
   parent: base_link
+  outward_axis: +z
   emit: false
   origin:
     x: 0.526165063509461
