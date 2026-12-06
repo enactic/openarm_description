@@ -14,6 +14,7 @@
 
 ee_mount_point:
   parent: link7
+  outward_axis: +x
   origin:
     x: 0.0205
     y: 0
