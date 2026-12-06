@@ -74,7 +74,19 @@ default:
 - `origin` is the mesh pose relative to the link frame, in metres and radians.
 - `scale` converts mesh units to metres. The ZED mount meshes are already in metres (`1`); the parallel-link gripper meshes are in millimetres (`0.001`). Apply the conversion once, either here or in the mesh file, not both.
 
-In `config/link/collision_sets.yaml`, replace the copied collision entries with your bracket geometry under `base_link`. If you name the set `single`, select it in `config/link/collisions.yaml`:
+For a single collision mesh, replace the copied set with your own entry:
+
+```yaml
+# config/link/collision_sets.yaml
+base_link:
+  single:
+    origin: {x: 0, y: 0, z: 0, roll: 0, pitch: 0, yaw: 0}
+    geometry:
+      mesh: package://openarm_description/assets/accessory/my_bracket/meshes/collision/my_bracket.stl
+      scale: {x: 1, y: 1, z: 1}
+```
+
+Select that set in `config/link/collisions.yaml`:
 
 ```yaml
 default:
@@ -111,9 +123,12 @@ It prints the assembled size in metres; compare it with a known dimension of the
   ```yaml
   camera_mount_point:
     parent: base_link
+    outward_axis: +z    # use this if local +Z points out of your bracket’s mating face
     emit: true          # also write this frame into the URDF as a link
     origin: {x: 0.026, y: 0.009, z: 0.066, roll: 0, pitch: 1.082, yaw: 0}
   ```
+
+  `outward_axis` is optional. Check its sign against the actual mating surface when adapting the copied mount.
 
   A camera can define an optical frame and a gripper can define a tool center point (TCP) even when nothing attaches there. For a component with no additional reference points, the complete `config/struct/reference_points.yaml` is:
 
@@ -139,7 +154,7 @@ xacro "$share/urdf/component.urdf.xacro" component:=accessory/my_bracket > /tmp/
 check_urdf /tmp/my_bracket.urdf
 ```
 
-The single-component preview always uses `inertials/nominal.yaml`, so that file must exist.
+The bracket uses the default YAML generator, so its standalone preview reads `config/inertials/nominal.yaml`.
 
 To contribute the component, also add a row for it to the [Shipped components](components.md#shipped-components) table, keeping the type order used there, with its number of links and moving joints and its reference points.
 
@@ -191,7 +206,7 @@ Make three changes:
    - `connection.attach_to` is the parent **instance** name in this preset; `parent_reference_point` is a reference point **key** in the parent product's `reference_points.yaml` (here, the pinch gripper's `camera_mount_point`). An optional `connection.origin` adds an offset from that point, as the ZED camera in `v2/default_bimanual` does.
 3. **Free the mount point.** Nothing stops two parts from using the same reference point. Here the camera moves from the gripper to the bracket.
 
-To contribute this preset, add `example/my_bracket_demo` to the [Examples table in the root README](../README.md#examples).
+To contribute this preset, add `example/my_bracket_demo` to the [Examples table in the root README](../README.md#examples). The model tests check this table against the preset files.
 
 The full list of preset fields is in [Robot presets](presets.md#instance-entries).
 
@@ -233,7 +248,7 @@ From a sourced ROS environment, at the repository root:
 bash test/run.sh "$(mktemp -d)"
 ```
 
-The tests expand every preset in `presets/v1/`, `presets/v2/` and `presets/example/`, and every component under the five type directories, and check that each referenced mesh exists. They also check that link and joint names are unique.
+The tests expand every preset in `presets/v1/`, `presets/v2/` and `presets/example/`, and every component under the five type directories, and check that each referenced mesh exists. They also check that link and joint names are unique. Each shipped preset needs a YAML link in the README catalogue, such as ``[`example/my_bracket_demo`](presets/example/my_bracket_demo.yaml)``.
 
 ## 2. A part with joints
 
@@ -328,6 +343,7 @@ All of these were reproduced against the current code.
 | ``attaches to disabled parent `B` `` | `B` has `enabled: false`. | Enable `B` or attach elsewhere. |
 | ``robot.components references missing component `B` `` | `B` is in the list but has no entry. | Add the entry or remove the name. |
 | ``unknown visuals group `G` `` (or `collisions`) | The preset selects a geometry group the product does not define. | Use a group from the corresponding `visuals.yaml` or `collisions.yaml`, or omit the field to use `default`. |
+| ``unknown collision set in group `G` (link, set)`` | A selection in `collisions.yaml` has no matching set for that link. | Check the link key and set name in `collision_sets.yaml`. |
 | ``Component `...` must define one rigid link and no internal joints`` | A component of type `accessory` has joints. | Use another type, such as `end_effector`. |
 | ``has a joint referencing an unknown link`` | A joint's `parent` or `child` is not a link key. | Fix `topology.yaml`. |
 | ``Joint `...` (key `jointN`) is missing from joint/joint_origins.yaml`` (or `joint_axes.yaml`, `joint_limits.yaml`) | A joint has no entry in that file. Revolute and prismatic joints need limits; fixed joints need no axis. | Add the entry. |

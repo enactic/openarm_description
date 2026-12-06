@@ -35,6 +35,7 @@ Use the [component file reference](../../../docs/components.md#directory-layout)
 - Keep stable local keys such as `base_link`, `link1` and `joint1`. Use `name` for exported names and local keys for references such as `mimic.target`.
 - Place the root frame on the mounting datum. Put new mounting frames on their mating faces. When known, record the parent face’s outward normal as `outward_axis` and check its sign on mirrored instances. URDF generation also works when the field is omitted. For a retained legacy or vendor datum, document its offset from the mating face ([mounting frames](../../../docs/components.md#mounting-frames)). Check mesh units, node transforms and the URDF scale together against a known dimension. Apply the unit conversion once. Author DAE geometry Z-up and explicitly declare `<up_axis>Z_UP</up_axis>`.
 - For the same device mounted on both sides, try rigid mounting poses first. For physically handed parts, use their respective variants or scope a true mirror with [`reflect.include`](../../../docs/presets.md#reflect). Inspect an asymmetric feature, positive joint motion and frame orientation on each side. Account for any reflection baked into the mesh.
+- Define each link’s named collision sets in `config/link/collision_sets.yaml`, including each part’s origin and mesh scale or box dimensions. In `config/link/collisions.yaml`, select set names by link for the preset’s collision group ([collision sets](../../../docs/components.md#linkcollision_setsyaml)).
 - Define attachment points on their owning links. Use `emit: true` for frames that consumers need in the URDF. For cameras, distinguish the mechanical mount, sensor centre and optical frame (right/down/forward), and keep available intrinsics with the camera. If finger geometry changes, verify the TCP against both the mount and the fingertips.
 
 ## 5. Handle missing data
@@ -50,7 +51,7 @@ Follow the [preset instance and connection fields](../../../docs/presets.md#inst
 
 Final link names and final joint names must each be unique across instances. Xacro checks the names components declare (including folded links), emitted reference frames and their fixed joints, and the mount joints that are generated and registered; expansion fails on a duplicate. Names inside vendor macros are checked on the final URDF by the model tests. The V2 left arm, gripper and wrist camera share `openarm_left_` and use distinct local names. An arm may be used without an end effector. When `collapse_empty_end` applies, at most one eligible child can consume the terminal empty link.
 
-Place regular assemblies in the existing arm family, including when changing the gripper, camera or base. Use a new directory for a separately maintained product family or one that fits no existing family. Add a new family to preset discovery in `test/test_models.py`. See [preset placement](../../../CONTRIBUTING.md#choose-the-preset-directory).
+Place regular assemblies in the existing arm family, including when changing the gripper, camera or base. Use a new directory for a separately maintained product family or one that fits no existing family. Link a new preset’s YAML in the [README preset list](../../../README.md#robot-presets). Add a new family to preset discovery in `test/test_models.py`. See [preset placement](../../../CONTRIBUTING.md#choose-the-preset-directory).
 
 ## 7. Control: default to no change
 
@@ -72,6 +73,7 @@ Rebuild and source the workspace after adding files so the installed share conta
 - **Assembly changed:** expand the target preset and check final names, parent/child links, the installed pose, and visual/collision alignment. For a mounted camera, verify its optical axis. When reusing a product, focus on the new mounting and frame relationships.
 - **Geometry changed:** run the mesh checks in section 8 on the affected assets. Explicitly select and expand any new non-default visual or collision group.
 - **System added:** expand with `ros2_control:=true use_fake_hardware:=false` and omit `hardware_config`. Verify the new system by name and compare inherited systems against the source preset under the same arguments. If the source preset itself needs an external profile, inspect the new system's explicit mock plugin and verify its joint bindings in mock expansion.
+- **Collision set outside the shipped groups:** select the set for its link in a temporary group and check the resulting URDF.
 - For a repository change, run the [existing model tests](../../../dev/README.md#how-to-test). Extend coverage when new generator behaviour would otherwise go unchecked.
 
 ## 10. Handoff

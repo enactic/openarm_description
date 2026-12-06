@@ -132,7 +132,7 @@ Named frames on the component. Child components attach to them with `connection.
 camera_optical_frame:
   parent: base_link
   emit: true
-  origin: {x: 0.0, y: 0.0, z: 0.037153506075352935, roll: 0.0, pitch: 0.0, yaw: 1.5707963267948966}
+  origin: {x: 0.0, y: 0.0, z: 0.033650006075352935, roll: 0.0, pitch: 0.0, yaw: 1.5707963267948966}
 ```
 
 | Field | Description |

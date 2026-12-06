@@ -18,7 +18,7 @@ xacro $(ros2 pkg prefix openarm_description)/share/openarm_description/urdf/open
 | Argument | Default | Description |
 | --- | --- | --- |
 | `robot_preset` | `v2/default_bimanual` | Preset to generate. |
-| `emit_grasp_frame` | `false` | Add a grasp frame to each end effector. |
+| `emit_grasp_frame` | `false` | Emit the grasp frame on pinch grippers. |
 | `ros2_control` | `true` | Emit the `ros2_control` section. |
 | `use_fake_hardware` | `true` | Use mock hardware instead of the real hardware interface. |
 | `fake_sensor_commands` | `false` | Enable fake sensor commands on the mock hardware. |
@@ -28,7 +28,7 @@ xacro $(ros2 pkg prefix openarm_description)/share/openarm_description/urdf/open
 | `can_fd` | `true` [*] | Override CAN FD mode; `false` selects classic CAN. |
 | `hardware_config` | `""` | Path to a hardware configuration that replaces the preset systems; see [Hardware configuration](ros2-control.md#hardware-configuration). |
 
-[*] These are the effective defaults when neither an argument nor the preset specifies a value. The CAN arguments themselves default to an empty string (`""`), which preserves the preset settings. Priority: explicit argument → preset system setting → value shown above. They apply when `use_fake_hardware:=false`.
+[*] These are the effective defaults when neither an argument nor the preset specifies a value. The CAN arguments themselves default to an empty string (`""`), which preserves the preset settings. Priority: explicit argument → preset system setting → value shown above. The CAN overrides appear in the built-in systems’ URDF parameters in both mock and real hardware modes. OpenArmHW uses them to configure the bus.
 
 ## Single components
 
@@ -45,6 +45,6 @@ xacro $(ros2 pkg prefix openarm_description)/share/openarm_description/urdf/comp
   component:=end_effector/pinch_gripper > pinch_gripper.urdf
 ```
 
-`component` and `robot_preset` cannot be combined. Both commands accept a component `config` as a Python dict literal, for example `component:=sensor/zed config:="{'camera_model': 'zedm'}"`, and `emit_grasp_frame:=true` for an end effector.
+`component` and `robot_preset` cannot be combined. Both commands accept a component `config` as a Python dict literal, for example `component:=sensor/zed config:="{'camera_model': 'zedm'}"`, and `emit_grasp_frame:=true` for the pinch gripper.
 
 For a standalone component, RViz starts at the `view` in its optional `config/preview.yaml`. The display launch uses `config` as the component default. See the [component preview settings](components.md#configpreviewyaml) and the [ZED example](../assets/sensor/zed/config/preview.yaml).
