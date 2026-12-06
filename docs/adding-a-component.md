@@ -123,7 +123,7 @@ It prints the assembled size in metres; compare it with a known dimension of the
   ```yaml
   camera_mount_point:
     parent: base_link
-    outward_axis: +z    # use this if local +Z points out of your bracket’s mating face
+    outward_axis: +z    # use this if local +Z points out of the face the camera sits on
     emit: true          # also write this frame into the URDF as a link
     origin: {x: 0.026, y: 0.009, z: 0.066, roll: 0, pitch: 1.082, yaw: 0}
   ```
@@ -208,6 +208,12 @@ Make three changes:
 
 To contribute this preset, add `example/my_bracket_demo` to the [Examples table in the root README](../README.md#examples).
 
+```markdown
+| [`example/my_bracket_demo`](presets/example/my_bracket_demo.yaml) | V2 right arm with a wrist camera on a custom bracket |
+```
+
+The model tests check this table against the preset files.
+
 The full list of preset fields is in [Robot presets](presets.md#instance-entries).
 
 ### Step 6: Build and preview the assembly
@@ -248,7 +254,7 @@ From a sourced ROS environment, at the repository root:
 bash test/run.sh "$(mktemp -d)"
 ```
 
-The tests expand every preset in `presets/v1/`, `presets/v2/` and `presets/example/`, and every component under the five type directories, and check that each referenced mesh exists. They also check that link and joint names are unique. Each shipped preset needs a YAML link in the README catalogue, such as ``[`example/my_bracket_demo`](presets/example/my_bracket_demo.yaml)``.
+The tests expand every preset in `presets/v1/`, `presets/v2/` and `presets/example/`, and every component under the five type directories, and check that each referenced mesh exists. They also check that link and joint names are unique.
 
 ## 2. A part with joints
 

@@ -48,7 +48,7 @@ assets/<type>/<product>/
 │   │   └── reference_points.yaml # required
 │   ├── link/
 │   │   ├── visuals.yaml          # required
-│   │   ├── collisions.yaml       # preset-selectable groups
+│   │   ├── collisions.yaml       # required
 │   │   └── collision_sets.yaml   # required for named sets
 │   ├── inertials/
 │   │   └── nominal.yaml          # required; other profiles optional

@@ -38,7 +38,6 @@ __pycache__
 !/urdf/openarm.urdf.xacro
 !/urdf/component.urdf.xacro
 
-docs/
 # Local development scripts at the repository root
 /scripts/*
 !/scripts/preview_config.py

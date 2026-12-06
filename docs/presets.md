@@ -53,7 +53,7 @@ Rules checked when the preset is expanded:
 | `enabled` | yes | bool | | `false` keeps the entry but does not build it. Nothing may attach to a disabled instance. The single-arm presets use this to keep unused entries, for example `secondary_arm` in `v2/right_arm_with_pinch_gripper`. |
 | `config` | yes | mapping or `null` | | Options passed to the component. Use `null` for components that take none. Only components with their own Xacro read it, for example `sensor/zed`: `config: {camera_name: openarm_body_zed, camera_model: zedm}`. |
 | `inertials` | for YAML components | string | | Profile name: reads `config/inertials/<name>.yaml`. Every shipped product using the YAML generator provides `nominal`. Components with their own Xacro may ignore it (`body_camera` in `v2/default_bimanual` omits it). |
-| `prefix` | no | string | `""` | Prepended to every link, joint and emitted reference-frame name of this instance. It must keep names unique across the robot; a collision fails with ``link name `...` is produced by `A` and `B` ``. |
+| `prefix` | no | string | `""` | Prepended to every link, joint and emitted reference-frame name of this instance. Final names must be unique across the robot. A name clash stops expansion, for example ``link name `...` is produced by `A` and `B` ``. |
 | `connection` | no | mapping | root at `root_frame` | Where the instance is mounted. See [`connection`](#connection). |
 | `visuals` | no | string | `default` | Geometry group in `config/link/visuals.yaml`. |
 | `collisions` | no | string | `default` | Group in `config/link/collisions.yaml` selecting a [collision set for each link](components.md#linkcollision_setsyaml). For example, `arm/openarm_v2.0` also has `split_isaac` and `body/v1.0` has `single_symp`. |
