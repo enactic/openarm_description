@@ -44,7 +44,7 @@ Keys other than these are ignored, so the calling package can keep its own setti
 
 With `ros2_control:=true`, both preset systems and external systems resolve each component's `init_pos` group from `control/initial_positions.yaml`. The selected value is written to the joint's `position` state interface as `initial_value`. A bound joint omitted from the group, or a component with no selected group, gets zero. An external file supplies the entire system list, including these selections.
 
-The ROS 2 mock system uses the value as its starting position feedback. Each hardware plugin determines how it initializes its state. A motion command is a separate operation. The RViz display launch uses the preset's group for its joint sliders, including when `ros2_control:=false`.
+The ROS 2 mock system uses the value as its starting position feedback. Each hardware plugin determines how it initializes its state. The RViz display launch uses the preset's group for its joint sliders, including when `ros2_control:=false`.
 
 ## Gain units
 

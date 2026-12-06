@@ -151,9 +151,9 @@ For a camera, keep separate frames for the mechanical mount, the sensor centre a
 
 ### Mounting frames
 
-For a new mount, place both frames on their mating faces so that `connection.origin` only needs to orient the child. When splitting an existing assembly, a reliable mating datum can be hard to recover. The V1 wrist keeps the original joint frame; its flange is 20.5 mm away along the outward normal.
+For a new mount, place both frames on their mating faces so that `connection.origin` only needs to orient the child. The V1 wrist keeps the original joint frame; its flange is 20.5 mm away along the outward normal.
 
-Record the normal in the unmirrored component. When a preset reflects that reference point, apply the same reflection to the direction vector before using it. For example, the V1 wrist’s `+y` becomes `-y` on the mirrored left wrist. This changes the direction used by a spacer; the field itself does not change the URDF.
+Record the normal in the unmirrored component. When a preset reflects that reference point, apply the same reflection to the direction vector before using it. For example, the V1 wrist’s `+y` becomes `-y` on the mirrored left wrist.
 
 Examples of mounting transforms in the shipped presets:
 

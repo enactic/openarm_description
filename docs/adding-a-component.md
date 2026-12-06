@@ -128,7 +128,7 @@ It prints the assembled size in metres; compare it with a known dimension of the
     origin: {x: 0.026, y: 0.009, z: 0.066, roll: 0, pitch: 1.082, yaw: 0}
   ```
 
-  `outward_axis` is optional. Check its sign against the actual mating surface when adapting the copied mount.
+  Check the sign of `outward_axis` against the mating surface when adapting the copied mount.
 
   A camera can define an optical frame and a gripper can define a tool center point (TCP) even when nothing attaches there. For a component with no additional reference points, the complete `config/struct/reference_points.yaml` is:
 
@@ -206,7 +206,7 @@ Make three changes:
    - `connection.attach_to` is the parent **instance** name in this preset; `parent_reference_point` is a reference point **key** in the parent product's `reference_points.yaml` (here, the pinch gripper's `camera_mount_point`). An optional `connection.origin` adds an offset from that point, as the ZED camera in `v2/default_bimanual` does.
 3. **Free the mount point.** Nothing stops two parts from using the same reference point. Here the camera moves from the gripper to the bracket.
 
-To contribute this preset, add `example/my_bracket_demo` to the [Examples table in the root README](../README.md#examples). The model tests check this table against the preset files.
+To contribute this preset, add `example/my_bracket_demo` to the [Examples table in the root README](../README.md#examples).
 
 The full list of preset fields is in [Robot presets](presets.md#instance-entries).
 

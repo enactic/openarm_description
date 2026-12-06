@@ -1,6 +1,6 @@
 # Robot Description files for OpenArm
 
-This package contains the Xacro, configuration and mesh files that generate OpenArm URDFs (Unified Robot Description Format) for OpenArm 1.0, OpenArm 2.0 and OpenArm Cell. See the [usage guide](docs/usage.md) for commands that work with this checkout. See also the [documentation site](https://docs.openarm.dev/api-reference/description/) (being updated).
+This package contains the Xacro, configuration and mesh files that generate OpenArm URDFs (Unified Robot Description Format) for OpenArm 1.0, OpenArm 2.0 and OpenArm Cell. See the [usage guide](docs/usage.md) for commands. See also the [documentation site](https://docs.openarm.dev/api-reference/description/) (being updated).
 
 ## Installation
 
