@@ -147,6 +147,18 @@ Other keys are ignored, so a file can keep notes such as the `meta` entries in `
 
 For a camera, keep separate frames for the mechanical mount, the sensor centre and the optical frame (x right, y down, z forward), as `sensor/b0495` does.
 
+### Mounting frames
+
+Put a mounting reference point, and a component's root frame, on its mating surface. A mounted part then touches its parent where the two frames coincide, and `connection.origin` needs no translation. Use `roll`, `pitch` and `yaw` to orient the mounted part; the mating faces must still face each other. Use a translation only when a frame cannot sit on the mating surface, such as a vendor model's fixed origin. Record which axis of each mounting reference point points away from its surface.
+
+The shipped presets follow this:
+
+| Mount | `connection.origin` |
+| --- | --- |
+| An arm on a body's `*_arm_mount_point`, a camera on a gripper's `camera_mount_point` | none |
+| `pinch_gripper` and `parallel_link` on an arm's `ee_mount_point`, an arm on a Cell arm mount | rotation only (`pitch`) |
+| `zed` on `zed_mount` | a few millimetres of translation, because the ZED origin is set by `zed_description` |
+
 ## `link/visuals.yaml`
 
 ```yaml

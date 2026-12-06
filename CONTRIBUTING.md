@@ -43,6 +43,11 @@ An optional group can stay empty: B0495 uses `default: {}` for collisions and `{
 - [ ] Every other part needs inertials and collision geometry before it goes in `v1/` or `v2/`.
 - [ ] Put a regular assembly in the family of its arm (`v1/` or `v2/`). A different gripper, sensor or base stays in that family, as in `presets/v2/cell_bimanual.yaml`. If you create a new family directory, add it to the preset loop in `test/test_models.py`.
 
+### Mounting frames
+
+- [ ] Mounting reference points and the new component's root frame sit on their mating surfaces, so `connection.origin` has no translation. Rotations orient the mounted part; a translation is used only for a frame that cannot sit on the surface, such as a vendor model's origin. See [Mounting frames](docs/components.md#mounting-frames).
+- [ ] Each new mounting reference point records which of its axes points away from the surface.
+
 ### Control
 
 - [ ] A preset copied from another keeps its `systems` section as it was.
