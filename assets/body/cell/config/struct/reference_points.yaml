@@ -36,7 +36,7 @@ right_arm_mount_point:
     yaw: 0.0
 lifter_camera_mount_point:
   parent: link1
-  outward_axis: +z
+  outward_axis: +x
   emit: true
   origin:
     x: 0.03

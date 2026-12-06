@@ -14,7 +14,7 @@
 
 ee_mount_point:
   parent: link7
-  outward_axis: +z
+  outward_axis: +y  # Legacy joint datum: flange 20.5 mm outward; left wrist uses -Y.
   emit: false
   origin:
     x: 0

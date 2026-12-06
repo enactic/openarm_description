@@ -58,8 +58,18 @@ def test_shipped_mount_points_declare_outward_axis():
         component = '/'.join(path.parts[-5:-3])
         for key, reference in (yaml.safe_load(path.read_text()) or {}).items():
             references[component, key] = reference
-            if 'outward_axis' in reference:
-                assert reference['outward_axis'] in axes, (component, key)
+            if key.endswith('_mount_point') or 'outward_axis' in reference:
+                assert reference.get('outward_axis') in axes, (component, key)
+
+    # Signed normals of the wrist flanges and the front-mounted ZED bracket.
+    for component, key, axis in (
+            ('arm/openarm_v1.0', 'ee_mount_point', '+y'),
+            ('arm/openarm_v2.0', 'ee_mount_point', '+x'),
+            ('body/v2.0', 'camera_mount_point', '+x'),
+            ('body/cell', 'lifter_camera_mount_point', '+x')):
+        mount = (component, key)
+        assert references[mount]['outward_axis'] == axis, mount
+
     for path in (ROOT/'presets').glob('*/*.yaml'):
         preset = yaml.safe_load(path.read_text())
         for name in preset['robot']['components']:
