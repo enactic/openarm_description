@@ -14,7 +14,7 @@ Use the references for the part of the request you are working on. Check the imp
 
 ## 1. Identify the change
 
-Identify which outcomes the request covers: standalone preview, mounting in a preset, or control. Choose the component's role and product directory using [component types](../../../docs/components.md#component-types). For a new product, identify its physical mounting datum. For assembly work, identify the preset, parent instance and mounting reference. Reuse an existing product directory when mounting another instance. The two B0495 cameras in `presets/v2/default_bimanual.yaml` show how. Ask for clarification if the mounting datum is unclear or if ambiguity about scope would change what you deliver.
+Identify which outcomes the request covers: standalone preview, mounting in a preset, or control. Choose the component's role and product directory using [component types](../../../docs/components.md#component-types). For a new product, identify its physical mounting datum. For assembly work, identify the preset, parent instance and mounting reference. A request to change the current robot means a new preset copied from the shipped one; leave the shipped preset unchanged. Reuse an existing product directory when mounting another instance. The two B0495 cameras in `presets/v2/default_bimanual.yaml` show how. Ask for clarification if the mounting datum is unclear or if ambiguity about scope would change what you deliver.
 
 ## 2. Choose the source, in this order
 

@@ -132,6 +132,8 @@ check_urdf /tmp/my_bracket.urdf
 
 The single-component preview always uses `inertials/nominal.yaml`, so that file must exist.
 
+To contribute the component, also add a row for it to the [Shipped components](components.md#shipped-components) table, keeping the type order used there, with its number of links and moving joints and its reference points.
+
 ### Step 5: Mount it in a preset
 
 Copy the preset closest to the robot you want into a new file. Here we start from `v2/right_arm_with_pinch_gripper` and put the result in `presets/example/` (see [CONTRIBUTING.md](../CONTRIBUTING.md#choose-the-preset-directory) for when to use `example/` and when to use `v1/` or `v2/`):
