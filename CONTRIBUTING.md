@@ -37,7 +37,7 @@ An optional group can stay empty: B0495 uses `default: {}` for collisions and `{
 ### Choose the preset directory
 
 - [ ] Add or change a part on an existing robot in a new preset copied from the shipped one; do not edit the shipped preset.
-- [ ] Use `presets/example/` for an example assembly, an assembly with placeholder visuals, or while required inertia or collision data is missing. Geometry whose shape or dimensions were chosen rather than taken from CAD, a drawing or a measurement is a placeholder.
+- [ ] Use `presets/example/` for an example assembly, an assembly with placeholder visuals, or while required inertia or collision data is missing. Geometry is a placeholder when its shape or dimensions were made up while adding it, for example by a coding agent, rather than taken from CAD, a drawing, a measurement or dimensions given by the requester.
 - [ ] A rigid `sensor` may go in `presets/v1/` or `presets/v2/` without inertials or collision geometry.
 - [ ] A rigid `accessory` may go there without inertials, but needs collision geometry; a simple box fitted to the part is enough.
 - [ ] Every other part needs inertials and collision geometry before it goes in `v1/` or `v2/`.
