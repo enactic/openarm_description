@@ -45,8 +45,8 @@ An optional group can stay empty: B0495 uses `default: {}` for collisions and `{
 
 ### Mounting frames
 
-- [ ] Mounting reference points and the new component's root frame sit on their mating surfaces, so `connection.origin` has no translation. Rotations orient the mounted part; a translation is used only for a frame that cannot sit on the surface, such as a vendor model's origin. See [Mounting frames](docs/components.md#mounting-frames).
-- [ ] Each new mounting reference point records which of its axes points away from the surface.
+- [ ] Place new mounting frames on their mating faces. If a part retains a vendor or historical datum, identify the face and document any offset. See [Mounting frames](docs/components.md#mounting-frames).
+- [ ] For each new mounting point, check `outward_axis` against the parent’s mating face in the point’s local frame.
 
 ### Control
 

@@ -139,6 +139,7 @@ camera_optical_frame:
 | `<key>` | The name used by `parent_reference_point`. |
 | `parent` | Link key the frame is attached to. |
 | `origin` | Pose relative to that link. |
+| `outward_axis` | Mounting metadata: the outward normal of the parent’s chosen mating face in the reference point’s local frame. Use `+x`, `-x`, `+y`, `-y`, `+z` or `-z`. Xacro ignores this field. |
 | `emit` | Optional, default `false`. If `true`, the frame is also written to the URDF as a link named `prefix` + key, with a fixed joint `<link>_joint`. A child can attach to a reference point whether or not it is emitted. |
 
 Other keys are ignored, so a file can keep notes such as the `meta` entries in `end_effector/pinch_gripper`. Use `{}` for a component that offers no frames.
@@ -149,13 +150,15 @@ For a camera, keep separate frames for the mechanical mount, the sensor centre a
 
 ### Mounting frames
 
-Put a mounting reference point, and a component's root frame, on its mating surface. A mounted part then touches its parent where the two frames coincide, and `connection.origin` needs no translation. Use `roll`, `pitch` and `yaw` to orient the mounted part; the mating faces must still face each other. Use a translation only when a frame cannot sit on the mating surface, such as a vendor model's fixed origin. Record which axis of each mounting reference point points away from its surface.
+For a new mount, place both frames on their mating faces so that `connection.origin` only needs to orient the child. When splitting an existing assembly, a reliable mating datum can be hard to recover. The V1 wrist keeps the original joint frame; its flange is 20.5 mm away along the outward normal.
 
-The shipped presets follow this:
+Record the normal in the unmirrored component. When a preset reflects that reference point, apply the same reflection to the direction vector before using it. For example, the V1 wrist’s `+y` becomes `-y` on the mirrored left wrist. This changes the direction used by a spacer; the field itself does not change the URDF.
+
+Examples of mounting transforms in the shipped presets:
 
 | Mount | `connection.origin` |
 | --- | --- |
-| An arm on a body's `*_arm_mount_point`, a camera on a gripper's `camera_mount_point` | none |
+| An arm on a V1 or V2 pedestal, a camera on a gripper's `camera_mount_point` | none |
 | `pinch_gripper` and `parallel_link` on an arm's `ee_mount_point`, an arm on a Cell arm mount | rotation only (`pitch`) |
 | `zed` on `zed_mount` | a few millimetres of translation, because the ZED origin is set by `zed_description` |
 
