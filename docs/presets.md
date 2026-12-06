@@ -71,7 +71,7 @@ A missing required instance field fails with a message that names the instance a
 | `attach_to` | Instance name of the parent. Omit it, or set `null`, only on the root instance. |
 | `parent_reference_point` | Key of a reference point in the parent product's `config/struct/reference_points.yaml`. Requires `attach_to`. |
 | `parent` | A link name in the generated URDF, used verbatim. Cannot be combined with `parent_reference_point`. |
-| `origin` | Pose of this instance's root link relative to the mount point. `x`, `y`, `z` in metres and `roll`, `pitch`, `yaw` in radians; missing keys and `null` count as `0`. |
+| `origin` | Pose of this instance's root link relative to the mount point. `x`, `y`, `z` in meters and `roll`, `pitch`, `yaw` in radians; missing keys and `null` count as `0`. |
 
 Where the instance is mounted:
 
@@ -110,7 +110,7 @@ Errors from this section are listed in [Adding a component](adding-a-component.m
 
 Mirrors an instance across one plane, to build a left part from a right part. `x`, `y` and `z` are each `1` or `-1`, and at most one may be `-1`. Mirroring negates the mesh scale on that axis and mirrors origins, axes, inertia products and, where needed, joint limits.
 
-`include` limits mirroring to some of the instance's links, joints and reference points, by key. Each list defaults to all of them. Use it when parts of the asset are already modelled as left/right variants. For example, `primary_arm` in `presets/v2/default_bimanual.yaml`:
+`include` limits mirroring to some of the instance's links, joints and reference points, by key. Each list defaults to all of them. Use it when parts of the asset are already modeled as left/right variants. For example, `primary_arm` in `presets/v2/default_bimanual.yaml`:
 
 ```yaml
 reflect:
@@ -189,4 +189,4 @@ preview:
     lookat: {x: 0.0, y: 0.0, z: 0.0}
 ```
 
-`eye` and `lookat` are in `robot.root_frame`, in metres. They must differ, and the view direction cannot be vertical.
+`eye` and `lookat` are in `robot.root_frame`, in meters. They must differ, and the view direction cannot be vertical.

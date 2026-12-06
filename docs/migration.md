@@ -15,7 +15,7 @@ source install/setup.bash
 
 ## Collision groups
 
-Components can keep inline collision entries in `config/link/collisions.yaml`. To migrate one, move the entry or list unchanged under its link key and a set name in `config/link/collision_sets.yaml`. Replace the old entry with that set name. Presets continue selecting the same component-level group with `collisions`. See the [V2 arm’s groups](../assets/arm/openarm_v2.0/config/link/collisions.yaml) and [per-link sets](../assets/arm/openarm_v2.0/config/link/collision_sets.yaml).
+Components can keep inline collision entries in `config/link/collisions.yaml`. To migrate one, move the entry or list unchanged under its link key and a set name in `config/link/collision_sets.yaml`. Replace the old entry with that set name. Presets continue selecting the same component-level group with `collisions`. See the [V2 arm's groups](../assets/arm/openarm_v2.0/config/link/collisions.yaml) and [per-link sets](../assets/arm/openarm_v2.0/config/link/collision_sets.yaml).
 
 ## Single-arm presets
 

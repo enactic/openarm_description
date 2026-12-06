@@ -48,7 +48,7 @@ assets/accessory/my_bracket/
 │   ├── link/visuals.yaml             # visual meshes per link
 │   ├── link/collisions.yaml          # selects a collision set for each link
 │   ├── link/collision_sets.yaml      # geometry and poses for each set
-│   └── inertials/nominal.yaml        # mass, centre of mass and inertia per link
+│   └── inertials/nominal.yaml        # mass, center of mass and inertia per link
 └── meshes/
     ├── visual/
     └── collision/
@@ -71,8 +71,8 @@ default:
 ```
 
 - `default` is the geometry group used unless a preset selects another one. It is required.
-- `origin` is the mesh pose relative to the link frame, in metres and radians.
-- `scale` converts mesh units to metres. The ZED mount meshes are already in metres (`1`); the parallel-link gripper meshes are in millimetres (`0.001`). Apply the conversion once, either here or in the mesh file, not both.
+- `origin` is the mesh pose relative to the link frame, in meters and radians.
+- `scale` converts mesh units to meters. The ZED mount meshes are already in meters (`1`); the parallel-link gripper meshes are in millimeters (`0.001`). Apply the conversion once, either here or in the mesh file, not both.
 
 For a single collision mesh, replace the copied set with your own entry:
 
@@ -102,7 +102,7 @@ uv run dev/check_mesh.py visual \
   assets/accessory/my_bracket/meshes/visual/my_bracket.dae --scale 1 1 1
 ```
 
-It prints the assembled size in metres; compare it with a known dimension of the part. Use `collision` instead of `visual` for collision meshes. DAE files must declare `<up_axis>Z_UP</up_axis>`.
+It prints the assembled size in meters; compare it with a known dimension of the part. Use `collision` instead of `visual` for collision meshes. DAE files must declare `<up_axis>Z_UP</up_axis>`.
 
 ### Step 3: Set the frames, inertia and attachment points
 
@@ -116,7 +116,7 @@ It prints the assembled size in metres; compare it with a known dimension of the
 
   The link frame `base_link` is the mounting datum: the point and orientation that meet the parent part. Place your meshes so that this frame sits on the mounting surface.
 
-- **`config/inertials/nominal.yaml`**: mass in kg, centre of mass (`origin`) relative to the link frame, and the inertia tensor in kg·m² about the centre of mass. Use values from CAD or measurement. Do not guess them; see [CONTRIBUTING.md](../CONTRIBUTING.md#missing-data) for what to do when you have none.
+- **`config/inertials/nominal.yaml`**: mass in kg, center of mass (`origin`) relative to the link frame, and the inertia tensor in kg·m² about the center of mass. Use values from CAD or measurement. Do not guess them; see [CONTRIBUTING.md](../CONTRIBUTING.md#missing-data) for what to do when you have none.
 
 - **`config/struct/reference_points.yaml`** defines named poses relative to the component's links. This bracket uses `camera_mount_point` to mount the camera. Set its `origin` to the camera's mounting pose on your bracket:
 
@@ -154,7 +154,7 @@ xacro "$share/urdf/component.urdf.xacro" component:=accessory/my_bracket > /tmp/
 check_urdf /tmp/my_bracket.urdf
 ```
 
-The bracket uses the default YAML generator, so its standalone preview reads `config/inertials/nominal.yaml`.
+The standalone preview always reads `config/inertials/nominal.yaml`, so keep that file even if it is `{}`.
 
 To contribute the component, also add a row for it to the [Shipped components](components.md#shipped-components) table, keeping the type order used there, with its number of links and moving joints and its reference points.
 

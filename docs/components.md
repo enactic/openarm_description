@@ -79,7 +79,7 @@ By default a component needs no Xacro. Its links, joints, meshes and inertials a
 
 ## Poses and units
 
-Every `origin` in these files is a mapping with all six keys: `x`, `y`, `z` in metres and `roll`, `pitch`, `yaw` in radians. (The preset's `connection.origin` is the only place where missing keys default to 0.) Masses are in kg and inertias in kg·m².
+Every `origin` in these files is a mapping with all six keys: `x`, `y`, `z` in meters and `roll`, `pitch`, `yaw` in radians. (The preset's `connection.origin` is the only place where missing keys default to 0.) Masses are in kg and inertias in kg·m².
 
 Other files refer to links and joints by their **keys** in `topology.yaml` (`base_link`, `link1`, `joint2`, …), never by their exported names.
 
@@ -140,20 +140,20 @@ camera_optical_frame:
 | `<key>` | The name used by `parent_reference_point`. |
 | `parent` | Link key the frame is attached to. |
 | `origin` | Pose relative to that link. |
-| `outward_axis` | Optional. Identifies the outward normal of the parent’s mating face in the reference point’s local frame (`+x`, `-x`, `+y`, `-y`, `+z` or `-z`). Include it when known so readers and tools can interpret the mounting direction. Omitting it has no effect on the generated URDF. |
+| `outward_axis` | Optional. Identifies the outward normal of the parent's mating face in the reference point's local frame (`+x`, `-x`, `+y`, `-y`, `+z` or `-z`). Include it when known so readers and tools can interpret the mounting direction. Omitting it has no effect on the generated URDF. |
 | `emit` | Optional, default `false`. If `true`, the frame is also written to the URDF as a link named `prefix` + key, with a fixed joint `<link>_joint`. A child can attach to a reference point whether or not it is emitted. |
 
 Other keys are ignored, so a file can keep notes such as the `meta` entries in `end_effector/pinch_gripper`. Use `{}` for a component that offers no frames.
 
 `emit_grasp_frame:=true` emits the reference point named `grasp_frame` even if `emit` is `false`. Only `end_effector/pinch_gripper` handles this, in its own Xacro.
 
-For a camera, keep separate frames for the mechanical mount, the sensor centre and the optical frame (x right, y down, z forward), as `sensor/b0495` does.
+For a camera, keep separate frames for the mechanical mount, the sensor center and the optical frame (x right, y down, z forward), as `sensor/b0495` does.
 
 ### Mounting frames
 
 For a new mount, place both frames on their mating faces so that `connection.origin` only needs to orient the child. The V1 wrist keeps the original joint frame; its flange is 20.5 mm away along the outward normal.
 
-Record the normal in the unmirrored component. When a preset reflects that reference point, apply the same reflection to the direction vector before using it. For example, the V1 wrist’s `+y` becomes `-y` on the mirrored left wrist.
+Record the normal in the unmirrored component. When a preset reflects that reference point, apply the same reflection to the direction vector before using it. For example, the V1 wrist's `+y` becomes `-y` on the mirrored left wrist.
 
 Examples of mounting transforms in the shipped presets:
 
@@ -161,7 +161,7 @@ Examples of mounting transforms in the shipped presets:
 | --- | --- |
 | An arm on a V1 or V2 pedestal, a camera on a gripper's `camera_mount_point` | none |
 | `pinch_gripper` and `parallel_link` on an arm's `ee_mount_point`, an arm on a Cell arm mount | rotation only (`pitch`) |
-| `zed` on `zed_mount` | a few millimetres of translation, because the ZED origin is set by `zed_description` |
+| `zed` on `zed_mount` | a few millimeters of translation, because the ZED origin is set by `zed_description` |
 
 ## `link/visuals.yaml`
 
@@ -175,15 +175,15 @@ default:
       scale: {x: 1, y: 1, z: 1}
 ```
 
-The top-level keys are geometry groups. `default` is required; presets select another group with `visuals`. Each group maps link keys to **one** visual: `origin` relative to the link, and `geometry` with `mesh` (a `package://` URI) and `scale` (the factor from mesh units to metres). Links without an entry have no visual. Mesh materials are kept as embedded in the file.
+The top-level keys are geometry groups. `default` is required; presets select another group with `visuals`. Each group maps link keys to **one** visual: `origin` relative to the link, and `geometry` with `mesh` (a `package://` URI) and `scale` (the factor from mesh units to meters). Links without an entry have no visual. Mesh materials are kept as embedded in the file.
 
 ## `link/collisions.yaml`
 
-Each group selects a collision set for each link it includes. Set names are local to the link. For example, the V2 arm uses `link2: single` in its `default` group and `link2: symp_convex_3parts` in `split_isaac`. A component without collision geometry can use `default: {}` (`sensor/b0495`). [V2 collision groups](../assets/arm/openarm_v2.0/config/link/collisions.yaml)
+Each group selects a collision set for each link it includes. Set names are local to the link. For example, the V2 arm uses `link2: single` in its `default` group and `link2: symp_convex_3parts` in `split_isaac`. A component without collision geometry can use `default: {}` (`sensor/b0495`). See the [V2 collision groups](../assets/arm/openarm_v2.0/config/link/collisions.yaml).
 
 ## `link/collision_sets.yaml`
 
-The top-level keys are link keys. Each named set contains one collision entry or an ordered list of entries. Each entry specifies its `origin` relative to the link, and either `geometry.mesh` with `geometry.scale`, or `geometry.box` with its full x/y/z dimensions in metres. The optional `name` identifies a part in a multi-entry set. For example, the ZED mount’s `base_link.normal_mesh_2parts` set contains its support and shell. [ZED mount collision sets](../assets/accessory/zed_mount/config/link/collision_sets.yaml)
+The top-level keys are link keys. Each named set contains one collision entry or an ordered list of entries. Each entry specifies its `origin` relative to the link, and either `geometry.mesh` with `geometry.scale`, or `geometry.box` with its full x/y/z dimensions in meters. The optional `name` identifies a part in a multi-entry set. For example, the ZED mount's `base_link.normal_mesh_2parts` set contains its support and shell. See the [ZED mount collision sets](../assets/accessory/zed_mount/config/link/collision_sets.yaml).
 
 ## `inertials/<profile>.yaml`
 
@@ -195,7 +195,7 @@ base_link:
   inertia: {xx: 0.00018293, xy: -6.3997e-06, xz: -3.1024e-05, yy: 0.00011247, yz: -8.6526e-06, zz: 0.00012779}
 ```
 
-One entry per link key: `origin` is the centre of mass and the frame of the inertia tensor, `mass` in kg, `inertia` the six tensor terms in kg·m². A link without an entry is written without `<inertial>`. `{}` is allowed (`sensor/b0495`). See [CONTRIBUTING.md](../CONTRIBUTING.md#missing-data) for what to do without measured values.
+One entry per link key: `origin` is the center of mass and the frame of the inertia tensor, `mass` in kg, `inertia` the six tensor terms in kg·m². A link without an entry is written without `<inertial>`. `{}` is allowed (`sensor/b0495`). See [CONTRIBUTING.md](../CONTRIBUTING.md#missing-data) for what to do without measured values.
 
 ## Joint files
 
@@ -229,7 +229,7 @@ folded:
   joint4: 1.5707963267948966
 ```
 
-Here `joint4` starts at π/2 rad when the system selects `folded`. Other bound joints default to zero. Position values use radians for rotational joints and metres for prismatic joints. See [Initial positions](ros2-control.md#initial-positions).
+Here `joint4` starts at π/2 rad when the system selects `folded`. Other bound joints default to zero. Position values use radians for rotational joints and meters for prismatic joints. See [Initial positions](ros2-control.md#initial-positions).
 
 A group may set `if_sim: true`; units and the `unit` mapping are described in [ros2_control](ros2-control.md).
 
@@ -237,7 +237,7 @@ A group may set `if_sim: true`; units and the `unit` mapping are described in [r
 
 Optional standalone preview settings:
 
-- `view`: `eye` and `lookat` in metres for the initial standalone RViz camera.
+- `view`: `eye` and `lookat` in meters for the initial standalone RViz camera.
 - `config`: the component `config` to use when `config:=` is not given. `sensor/zed` needs one.
 
 Presets never read it.

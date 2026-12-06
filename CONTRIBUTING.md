@@ -18,7 +18,7 @@ If your patch adds a component or changes a model, go through the checklist belo
 
 ### Source and license
 
-Everything in this repository is distributed under the Apache License 2.0. This includes meshes and the numbers in YAML files.
+Everything in this repository is distributed under the Apache License 2.0. This includes meshes and the values in configuration files.
 
 - [ ] For every external input you used (meshes, URDF/Xacro, CAD, measurements, datasheet values), you know which license covers those specific files, and it allows redistribution under Apache-2.0. Required attribution and notice files are kept.
 - [ ] The pull request description names each source, its revision and its license.
@@ -46,7 +46,7 @@ An optional group can stay empty: B0495 uses `default: {}` for collisions and `{
 ### Mounting frames
 
 - [ ] Place new mounting frames on their mating faces. If a part retains a vendor or historical datum, identify the face and document any offset. See [Mounting frames](docs/components.md#mounting-frames).
-- [ ] Where the mounting direction is known, record `outward_axis` and check it against the parent’s mating face in the point’s local frame.
+- [ ] Where the mounting direction is known, record `outward_axis` and check it against the parent's mating face in the point's local frame.
 
 ### Control
 

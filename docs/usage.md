@@ -28,7 +28,7 @@ xacro $(ros2 pkg prefix openarm_description)/share/openarm_description/urdf/open
 | `can_fd` | `true` [*] | Override CAN FD mode; `false` selects classic CAN. |
 | `hardware_config` | `""` | Path to a hardware configuration that replaces the preset systems; see [Hardware configuration](ros2-control.md#hardware-configuration). |
 
-[*] These are the effective defaults when neither an argument nor the preset specifies a value. The CAN arguments themselves default to an empty string (`""`), which preserves the preset settings. Priority: explicit argument → preset system setting → value shown above. The CAN overrides appear in the built-in systems’ URDF parameters in both mock and real hardware modes. OpenArmHW uses them to configure the bus.
+[*] Used when neither the argument nor the preset sets a value; an empty argument keeps the preset's value. Only the standalone, left-arm and right-arm systems in [Robot presets](presets.md#systems) receive these settings, also with mock hardware.
 
 ## Single components
 

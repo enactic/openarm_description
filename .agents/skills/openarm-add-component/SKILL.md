@@ -10,7 +10,7 @@ SPDX-License-Identifier: Apache-2.0
 
 # Add an OpenArm component
 
-Use the references for the part of the request you are working on. Check the implementation and tests if the documentation disagrees with observed behaviour. Correct documentation that affects the requested change and flag unrelated discrepancies in the handoff.
+Use the references for the part of the request you are working on. Check the implementation and tests if the documentation disagrees with observed behavior. Correct documentation that affects the requested change and flag unrelated discrepancies in the handoff.
 
 ## 1. Identify the change
 
@@ -33,10 +33,10 @@ For copied or derived upstream assets, keep a manual import script inside the co
 Use the [component file reference](../../../docs/components.md#directory-layout) for the files the device needs.
 
 - Keep stable local keys such as `base_link`, `link1` and `joint1`. Use `name` for exported names and local keys for references such as `mimic.target`.
-- Place the root frame on the mounting datum. Put new mounting frames on their mating faces. When known, record the parent face’s outward normal as `outward_axis` and check its sign on mirrored instances. URDF generation also works when the field is omitted. For a retained legacy or vendor datum, document its offset from the mating face ([mounting frames](../../../docs/components.md#mounting-frames)). Check mesh units, node transforms and the URDF scale together against a known dimension. Apply the unit conversion once. Author DAE geometry Z-up and explicitly declare `<up_axis>Z_UP</up_axis>`.
+- Place the root frame on the mounting datum. Put new mounting frames on their mating faces. When known, record the parent face's outward normal as `outward_axis` and check its sign on mirrored instances. URDF generation also works when the field is omitted. For a retained legacy or vendor datum, document its offset from the mating face ([mounting frames](../../../docs/components.md#mounting-frames)). Check mesh units, node transforms and the URDF scale together against a known dimension. Apply the unit conversion once. Author DAE geometry Z-up and explicitly declare `<up_axis>Z_UP</up_axis>`.
 - For the same device mounted on both sides, try rigid mounting poses first. For physically handed parts, use their respective variants or scope a true mirror with [`reflect.include`](../../../docs/presets.md#reflect). Inspect an asymmetric feature, positive joint motion and frame orientation on each side. Account for any reflection baked into the mesh.
-- Define each link’s named collision sets in `config/link/collision_sets.yaml`, including each part’s origin and mesh scale or box dimensions. In `config/link/collisions.yaml`, select set names by link for the preset’s collision group ([collision sets](../../../docs/components.md#linkcollision_setsyaml)).
-- Define attachment points on their owning links. Use `emit: true` for frames that consumers need in the URDF. For cameras, distinguish the mechanical mount, sensor centre and optical frame (right/down/forward), and keep available intrinsics with the camera. If finger geometry changes, verify the TCP against both the mount and the fingertips.
+- Define each link's named collision sets in `config/link/collision_sets.yaml`, including each part's origin and mesh scale or box dimensions. In `config/link/collisions.yaml`, select set names by link for the preset's collision group ([collision sets](../../../docs/components.md#linkcollision_setsyaml)).
+- Define attachment points on their owning links. Use `emit: true` for frames that consumers need in the URDF. For cameras, distinguish the mechanical mount, sensor center and optical frame (right/down/forward), and keep available intrinsics with the camera. If finger geometry changes, verify the TCP against both the mount and the fingertips.
 
 ## 5. Handle missing data
 
@@ -51,7 +51,7 @@ Follow the [preset instance and connection fields](../../../docs/presets.md#inst
 
 Final link names and final joint names must each be unique across instances. Xacro checks the names components declare (including folded links), emitted reference frames and their fixed joints, and the mount joints that are generated and registered; expansion fails on a duplicate. Names inside vendor macros are checked on the final URDF by the model tests. The V2 left arm, gripper and wrist camera share `openarm_left_` and use distinct local names. An arm may be used without an end effector. When `collapse_empty_end` applies, at most one eligible child can consume the terminal empty link.
 
-Place regular assemblies in the existing arm family, including when changing the gripper, camera or base. Use a new directory for a separately maintained product family or one that fits no existing family. Link a new preset’s YAML in the [README preset list](../../../README.md#robot-presets). Add a new family to preset discovery in `test/test_models.py`. See [preset placement](../../../CONTRIBUTING.md#choose-the-preset-directory).
+Place regular assemblies in the existing arm family, including when changing the gripper, camera or base. Use a new directory for a separately maintained product family or one that fits no existing family. Link a new preset's YAML in the [README preset list](../../../README.md#robot-presets). Add a new family to preset discovery in `test/test_models.py`. See [preset placement](../../../CONTRIBUTING.md#choose-the-preset-directory).
 
 ## 7. Control: default to no change
 
@@ -61,11 +61,11 @@ A system selecting simulation-only gains or an initial pose marked `if_sim: true
 
 ## 8. Check new meshes
 
-From the repository root, for each added or modified referenced DAE or STL run `uv run dev/check_mesh.py <role> <mesh>` with the scale from the expanded URDF. Supply `--max-span` in metres when a dimension is known. The ordinary checks report normals and winding, and collision mode also reports open or non-manifold edges and isolated fragments. Inspect CAD contact faces and duplicate surfaces in context. A missing or non-Z-up DAE declaration fails the check.
+From the repository root, for each added or modified referenced DAE or STL run `uv run dev/check_mesh.py <role> <mesh>` with the scale from the expanded URDF. Supply `--max-span` in meters when a dimension is known. The ordinary checks report normals and winding, and collision mode also reports open or non-manifold edges and isolated fragments. Inspect CAD contact faces and duplicate surfaces in context. A missing or non-Z-up DAE declaration fails the check.
 
 Use `convex` only for an STL declared as a single convex hull. Run `uv run --with open3d` for this mode and resolve failures before accepting that claim. Check each hull separately. Mesh checker dependencies belong to the development environment.
 
-## 9. Verify the changed behaviour
+## 9. Verify the changed behavior
 
 Rebuild and source the workspace after adding files so the installed share contains them. Use the commands in the [component tutorial](../../../docs/adding-a-component.md) and run `check_urdf` on each affected output.
 
@@ -74,7 +74,7 @@ Rebuild and source the workspace after adding files so the installed share conta
 - **Geometry changed:** run the mesh checks in section 8 on the affected assets. Explicitly select and expand any new non-default visual or collision group.
 - **System added:** expand with `ros2_control:=true use_fake_hardware:=false` and omit `hardware_config`. Verify the new system by name and compare inherited systems against the source preset under the same arguments. If the source preset itself needs an external profile, inspect the new system's explicit mock plugin and verify its joint bindings in mock expansion.
 - **Collision set outside the shipped groups:** select the set for its link in a temporary group and check the resulting URDF.
-- For a repository change, run the [existing model tests](../../../dev/README.md#how-to-test). Extend coverage when new generator behaviour would otherwise go unchecked.
+- For a repository change, run the [existing model tests](../../../dev/README.md#how-to-test). Extend coverage when new generator behavior would otherwise go unchecked.
 
 ## 10. Handoff
 
