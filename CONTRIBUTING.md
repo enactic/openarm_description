@@ -56,7 +56,7 @@ An optional group can stay empty: B0495 uses `default: {}` for collisions and `{
 
 ### Checks
 
-- [ ] Each new or changed mesh passes `uv run dev/check_mesh.py <visual|collision> <mesh> --scale <sx> <sy> <sz>`, and its printed size matches a known dimension of the part.
+- [ ] For each new or changed mesh, [`dev/check_mesh.py`](dev/README.md#how-to-check-a-mesh) run with its URDF scale reports no `FAIL`. `WARN` lines are advisory; fix them where they matter for the part. Check an STL declared as one convex hull in `convex` mode, which treats warnings as failures. If a dimension of the part is known, pass it as `--max-span`.
 - [ ] The component expands on its own (`urdf/component.urdf.xacro component:=<type>/<product>`), and the preset expands (`urdf/openarm.urdf.xacro robot_preset:=<group>/<name>`). `check_urdf` accepts both outputs.
 - [ ] In RViz (`display_openarm.launch.py`), mounting surfaces meet, visual and collision geometry line up, and every moving joint turns the right way and stops at its limits.
 - [ ] `bash test/run.sh "$(mktemp -d)"` passes.
