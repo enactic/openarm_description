@@ -154,7 +154,7 @@ xacro "$share/urdf/component.urdf.xacro" component:=accessory/my_bracket > /tmp/
 check_urdf /tmp/my_bracket.urdf
 ```
 
-The standalone preview always reads `config/inertials/nominal.yaml`, so keep that file even if it is `{}`.
+This bracket uses the default YAML generator, whose standalone preview reads `config/inertials/nominal.yaml`; keep that file even if its contents are `{}`.
 
 To contribute the component, also add a row for it to the [Shipped components](components.md#shipped-components) table, keeping the type order used there, with its number of links and moving joints and its reference points.
 
