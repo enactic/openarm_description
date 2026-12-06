@@ -12,11 +12,36 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+import re
 from pathlib import Path
 from urllib.parse import urlparse
 
 from support import ROOT, expand, packages
 import yaml
+
+
+COMPONENT_TYPES = ('arm', 'body', 'accessory', 'end_effector', 'sensor')
+
+
+def test_documented_model_selectors():
+    presets = {path.relative_to(ROOT/'presets').with_suffix('').as_posix()
+               for path in (ROOT/'presets').glob('*/*.yaml')}
+    readme = (ROOT/'README.md').read_text()
+    _, heading, rest = readme.partition('\n## Robot presets\n')
+    assert heading, 'README.md is missing the Robot presets section'
+    section = rest.partition('\n## ')[0]
+    yaml_link = r'\]\((?:\./)?presets/([^()\s#]+)\.yaml(?:#[^()\s]*)?\)'
+    linked = set(re.findall(yaml_link, section))
+    assert linked == presets
+
+    # The shipped examples refer to products/presets exercised by the model test.
+    # The component tutorial creates its own example files during the walkthrough.
+    components = {f'{kind}/{product.name}' for kind in COMPONENT_TYPES
+                  for product in (ROOT/'assets'/kind).iterdir() if product.is_dir()}
+    for path in [ROOT/'README.md', ROOT/'docs/usage.md']:
+        for arg, selector in re.findall(r'\b(robot_preset|component):=([\w.-]+/[\w.-]+)', path.read_text()):
+            assert selector in (
+                presets if arg == 'robot_preset' else components), (path, selector)
 
 
 def test_shipped_presets_expand_and_resolve_resources():
@@ -29,7 +54,7 @@ def test_shipped_presets_expand_and_resolve_resources():
                            robot_preset=f'{group}/{path.stem}', ros2_control=True,
                            use_fake_hardware=True, emit_grasp_frame=True)
             robots.append((group, path.stem, robot))
-    for kind in ('arm', 'body', 'accessory', 'end_effector', 'sensor'):
+    for kind in COMPONENT_TYPES:
         for directory in sorted((ROOT/'assets'/kind).iterdir()):
             if directory.is_dir():
                 component = f'{kind}/{directory.name}'

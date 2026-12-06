@@ -22,12 +22,12 @@ A preset is a YAML file under `presets/` that lists the components of a robot an
 
 | Preset | Robot |
 | --- | --- |
-| `v2/default_bimanual` | OpenArm 2.0 body, both arms with pinch grippers and the body camera (default) |
-| `v2/cell_bimanual` | OpenArm Cell with its lifter, both arms with pinch grippers and the body camera |
-| `v2/left_arm_with_pinch_gripper`, `v2/right_arm_with_pinch_gripper` | One OpenArm 2.0 arm with a pinch gripper |
-| `v1/default_bimanual` | OpenArm 1.0 body and both arms with parallel-link grippers |
-| `v1/default_single` | One OpenArm 1.0 arm with a parallel-link gripper |
-| `v1/left_arm_with_parallel_link` | Left OpenArm 1.0 arm with a parallel-link gripper |
+| [`v2/default_bimanual`](presets/v2/default_bimanual.yaml) | OpenArm 2.0 body, both arms with pinch grippers and the body camera (default) |
+| [`v2/cell_bimanual`](presets/v2/cell_bimanual.yaml) | OpenArm Cell with its lifter, both arms with pinch grippers and the body camera |
+| [`v2/left_arm_with_pinch_gripper`](presets/v2/left_arm_with_pinch_gripper.yaml), [`v2/right_arm_with_pinch_gripper`](presets/v2/right_arm_with_pinch_gripper.yaml) | One OpenArm 2.0 arm with a pinch gripper |
+| [`v1/default_bimanual`](presets/v1/default_bimanual.yaml) | OpenArm 1.0 body and both arms with parallel-link grippers |
+| [`v1/default_single`](presets/v1/default_single.yaml) | One OpenArm 1.0 arm with a parallel-link gripper |
+| [`v1/left_arm_with_parallel_link`](presets/v1/left_arm_with_parallel_link.yaml) | Left OpenArm 1.0 arm with a parallel-link gripper |
 
 To describe your own robot, copy a preset to a new file in the same directory, edit it and pass its name as `robot_preset`.
 
@@ -35,7 +35,7 @@ To describe your own robot, copy a preset to a new file in the same directory, e
 
 | Preset | Robot |
 | --- | --- |
-| `example/mobile_bimanual_example` | OpenArm 2.0 arms on an example mobile base and lift column |
+| [`example/mobile_bimanual_example`](presets/example/mobile_bimanual_example.yaml) | OpenArm 2.0 arms on an example mobile base and lift column |
 
 ## Usage
 
