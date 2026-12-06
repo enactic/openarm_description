@@ -182,7 +182,7 @@ Make three changes:
    - `connection.attach_to` is the parent **instance** name in this preset; `parent_reference_point` is a reference point **key** in the parent product's `reference_points.yaml` (here, the pinch gripper's `camera_mount_point`). An optional `connection.origin` adds an offset from that point, as the ZED camera in `v2/default_bimanual` does.
 3. **Free the mount point.** Nothing stops two parts from using the same reference point. Here the camera moves from the gripper to the bracket.
 
-To contribute this preset, add `example/my_bracket_demo` to the [Examples table in the root README](../README.md#examples).
+To contribute this preset, add `example/my_bracket_demo` to the [Examples table in the root README](../README.md#examples). The model tests check this table against the preset files.
 
 The full list of preset fields is in [Robot presets](presets.md#instance-entries).
 

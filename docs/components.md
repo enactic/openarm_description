@@ -42,6 +42,8 @@ The type also changes one default: an instance attached to a `body` without a re
 
 ```
 assets/<type>/<product>/
+├── README.md                 # optional: description and preview image, shown by GitHub
+├── .preview/preview.png        # optional component preview (excluded from installation)
 ├── config/
 │   ├── struct/
 │   │   ├── topology.yaml         # required
@@ -237,7 +239,11 @@ A group may set `if_sim: true`; units and the `unit` mapping are described in [r
 
 Optional standalone preview settings:
 
-- `view`: `eye` and `lookat` in metres for the initial standalone RViz camera.
+- `view`: `eye` and `lookat` in metres for the initial standalone RViz camera. The renderer uses the same viewing direction for the component overview and in each link's local axes for the link gallery. The opposite collision view rotates 180° about the link's Z axis.
 - `config`: the component `config` to use when `config:=` is not given. `sensor/zed` needs one.
 
 Presets never read it.
+
+## Preview images
+
+A component's `README.md` describes it and shows `.preview/preview.png`, which GitHub renders when you open the directory. The component preview PNG is excluded from the installed package. Textures referenced by a model are installed with its meshes. To create or update the image, run [`dev/render_previews.py`](../dev/README.md#how-to-render-preview-images) with the component's `type/product`.
