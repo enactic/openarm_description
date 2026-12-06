@@ -355,7 +355,7 @@ limitations under the License.
   </joint>
   <link name="openarm_left_camera_base_link">
     <visual name="openarm_left_camera_base_link_visual">
-      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 -0.0035035"/>
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
       <!-- Preserve the mesh's embedded materials. -->
       <geometry>
         <mesh filename="package://openarm_description/assets/sensor/b0495/meshes/visual/b0495_camera.dae" scale="1 1 1"/>
@@ -644,7 +644,7 @@ limitations under the License.
   </joint>
   <link name="openarm_right_camera_base_link">
     <visual name="openarm_right_camera_base_link_visual">
-      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 -0.0035035"/>
+      <origin rpy="0.0 0.0 0.0" xyz="0.0 0.0 0.0"/>
       <!-- Preserve the mesh's embedded materials. -->
       <geometry>
         <mesh filename="package://openarm_description/assets/sensor/b0495/meshes/visual/b0495_camera.dae" scale="1 1 1"/>
