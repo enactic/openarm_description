@@ -36,7 +36,7 @@ grasp_frame:
 
 camera_mount_point:
   parent: base_link
-  outward_axis: +z  # Camera installation direction; seating face pending CAD confirmation.
+  outward_axis: +z  # From the back of the camera board toward the lens.
   emit: false
   origin:
     x: 0.0708394678624522
