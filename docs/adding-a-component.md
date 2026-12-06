@@ -182,7 +182,7 @@ Make three changes:
    - `connection.attach_to` is the parent **instance** name in this preset; `parent_reference_point` is a reference point **key** in the parent product's `reference_points.yaml` (here, the pinch gripper's `camera_mount_point`). An optional `connection.origin` adds an offset from that point, as the ZED camera in `v2/default_bimanual` does.
 3. **Free the mount point.** Nothing stops two parts from using the same reference point. Here the camera moves from the gripper to the bracket.
 
-To contribute this preset, add `example/my_bracket_demo` to the [Examples table in the root README](../README.md#examples).
+To contribute this preset, add `example/my_bracket_demo` to the [Examples table in the root README](../README.md#examples). The model tests check this table against the preset files.
 
 The full list of preset fields is in [Robot presets](presets.md#instance-entries).
 
@@ -215,6 +215,8 @@ child(1):  openarm_right_ee_base_link
 ```
 
 In RViz, check that the mounting surfaces meet, that the visual and collision geometry line up, and that the camera points the right way.
+
+To contribute, render the previews with [`dev/render_previews.py`](../dev/README.md#how-to-render-preview-images): `accessory/my_bracket` and `accessory/my_bracket/links` for the component, `example/my_bracket_demo` for the preset. Add a `README.md` to the component that shows `.preview/preview.png` (see [Preview images](components.md#preview-images)), and add the preset to the [Previews](presets.md#previews) table in `docs/presets.md`.
 
 ### Step 7: Run the tests
 

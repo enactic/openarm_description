@@ -47,4 +47,4 @@ xacro $(ros2 pkg prefix openarm_description)/share/openarm_description/urdf/comp
 
 `component` and `robot_preset` cannot be combined. Both commands accept a component `config` as a Python dict literal, for example `component:=sensor/zed config:="{'camera_model': 'zedm'}"`, and `emit_grasp_frame:=true` for an end effector.
 
-For a standalone component, RViz starts at the `view` in its optional `config/preview.yaml`. The display launch uses `config` as the component default. See the [component preview settings](components.md#configpreviewyaml) and the [ZED example](../assets/sensor/zed/config/preview.yaml).
+For a standalone component, RViz starts at the `view` in its optional `config/preview.yaml`. The offscreen renderer uses that direction for both the component overview and individual link images. Both the display launch and the renderer use `config` as the component default. See the [component preview settings](components.md#configpreviewyaml) and the [ZED example](../assets/sensor/zed/config/preview.yaml).
