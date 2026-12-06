@@ -46,7 +46,7 @@ An optional group can stay empty: B0495 uses `default: {}` for collisions and `{
 ### Mounting frames
 
 - [ ] Place new mounting frames on their mating faces. If a part retains a vendor or historical datum, identify the face and document any offset. See [Mounting frames](docs/components.md#mounting-frames).
-- [ ] For each new mounting point, check `outward_axis` against the parent’s mating face in the point’s local frame.
+- [ ] Where the mounting direction is known, record `outward_axis` and check it against the parent’s mating face in the point’s local frame.
 
 ### Control
 

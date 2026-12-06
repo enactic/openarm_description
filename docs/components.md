@@ -139,7 +139,7 @@ camera_optical_frame:
 | `<key>` | The name used by `parent_reference_point`. |
 | `parent` | Link key the frame is attached to. |
 | `origin` | Pose relative to that link. |
-| `outward_axis` | Mounting metadata: the outward normal of the parent’s chosen mating face in the reference point’s local frame. Use `+x`, `-x`, `+y`, `-y`, `+z` or `-z`. Xacro ignores this field. |
+| `outward_axis` | Optional. Identifies the outward normal of the parent’s mating face in the reference point’s local frame (`+x`, `-x`, `+y`, `-y`, `+z` or `-z`). Include it when known so readers and tools can interpret the mounting direction. Omitting it has no effect on the generated URDF. |
 | `emit` | Optional, default `false`. If `true`, the frame is also written to the URDF as a link named `prefix` + key, with a fixed joint `<link>_joint`. A child can attach to a reference point whether or not it is emitted. |
 
 Other keys are ignored, so a file can keep notes such as the `meta` entries in `end_effector/pinch_gripper`. Use `{}` for a component that offers no frames.
