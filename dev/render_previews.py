@@ -629,7 +629,9 @@ def render_link_gallery(share, component, size):
 
 def component_job(share, component):
     path = ROOT/'assets'/component/'config'/'preview.yaml'
-    settings = (yaml.safe_load(path.read_text()) or {}) if path.is_file() else {}
+    settings = {}
+    if path.is_file():
+        settings = yaml.safe_load(path.read_text()) or {}
     description = xacro.process_file(
         os.path.join(share, 'urdf', 'component.urdf.xacro'),
         mappings={'component': component, 'config': repr(settings.get('config'))}).toxml()
