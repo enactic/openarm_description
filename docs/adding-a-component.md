@@ -46,7 +46,8 @@ assets/accessory/my_bracket/
 │   ├── struct/topology.yaml          # the links (one, for a rigid part)
 │   ├── struct/reference_points.yaml  # named poses relative to the component's links
 │   ├── link/visuals.yaml             # visual meshes per link
-│   ├── link/collisions.yaml          # collision meshes per link
+│   ├── link/collisions.yaml          # selects a collision set for each link
+│   ├── link/collision_sets.yaml      # geometry and poses for each set
 │   └── inertials/nominal.yaml        # mass, centre of mass and inertia per link
 └── meshes/
     ├── visual/
@@ -57,7 +58,7 @@ The component needs no registration: the directory name is the `product`, and th
 
 ### Step 2: Replace the meshes
 
-Put your meshes in `meshes/visual/` and `meshes/collision/` and remove the copied ZED mount files. Then point `config/link/visuals.yaml` and `config/link/collisions.yaml` at them:
+Put your meshes in `meshes/visual/` and `meshes/collision/` and remove the copied ZED mount files. Then point `config/link/visuals.yaml` and `config/link/collision_sets.yaml` at the new meshes. For the visual:
 
 ```yaml
 # config/link/visuals.yaml
@@ -72,7 +73,15 @@ default:
 - `default` is the geometry group used unless a preset selects another one. It is required.
 - `origin` is the mesh pose relative to the link frame, in metres and radians.
 - `scale` converts mesh units to metres. The ZED mount meshes are already in metres (`1`); the parallel-link gripper meshes are in millimetres (`0.001`). Apply the conversion once, either here or in the mesh file, not both.
-- `collisions.yaml` has the same layout. A link can have a list of collision entries, each with a `name`, as `zed_mount` does.
+
+In `config/link/collision_sets.yaml`, replace the copied collision entries with your bracket geometry under `base_link`. If you name the set `single`, select it in `config/link/collisions.yaml`:
+
+```yaml
+default:
+  base_link: single
+```
+
+See the [collision set format](components.md#linkcollision_setsyaml) for mesh and box entries.
 
 Check each new mesh with the mesh checker, passing the scale from the YAML:
 
@@ -276,7 +285,7 @@ Every other file refers to links and joints by their **keys** (`base_link`, `lin
 
 ### Joint files
 
-A component with joints also needs `config/joint/joint_origins.yaml`, `joint_axes.yaml` and `joint_limits.yaml`, keyed by joint key; `joint_dynamics.yaml` is optional. The formats are in [Components](components.md#joint-files). `config/link/visuals.yaml`, `collisions.yaml` and `inertials/nominal.yaml` have one entry per link key.
+A component with joints also needs `config/joint/joint_origins.yaml`, `joint_axes.yaml` and `joint_limits.yaml`, keyed by joint key; `joint_dynamics.yaml` is optional. The formats are in [Components](components.md#joint-files). Use these same link keys for visuals, collision set selections and inertials.
 
 For revolute and prismatic joints, provide limits in the component file or a preset override. If both are missing, expansion reports the joint name and the missing entry. A link without an inertial entry is written without `<inertial>`, which is fine for a massless frame but not for a moving link.
 
@@ -318,7 +327,7 @@ All of these were reproduced against the current code.
 | ``attaches to `B`, but `B` is not listed in robot.components`` | `B` has an entry but is not in the list. | Add `B` to `robot.components`. |
 | ``attaches to disabled parent `B` `` | `B` has `enabled: false`. | Enable `B` or attach elsewhere. |
 | ``robot.components references missing component `B` `` | `B` is in the list but has no entry. | Add the entry or remove the name. |
-| ``unknown visuals group `G` `` (or `collisions`) | The preset selects a geometry group the product does not define. | Use a group from `config/link/visuals.yaml`, usually omit the field to get `default`. |
+| ``unknown visuals group `G` `` (or `collisions`) | The preset selects a geometry group the product does not define. | Use a group from the corresponding `visuals.yaml` or `collisions.yaml`, or omit the field to use `default`. |
 | ``Component `...` must define one rigid link and no internal joints`` | A component of type `accessory` has joints. | Use another type, such as `end_effector`. |
 | ``has a joint referencing an unknown link`` | A joint's `parent` or `child` is not a link key. | Fix `topology.yaml`. |
 | ``Joint `...` (key `jointN`) is missing from joint/joint_origins.yaml`` (or `joint_axes.yaml`, `joint_limits.yaml`) | A joint has no entry in that file. Revolute and prismatic joints need limits; fixed joints need no axis. | Add the entry. |

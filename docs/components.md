@@ -48,7 +48,8 @@ assets/<type>/<product>/
 │   │   └── reference_points.yaml # required
 │   ├── link/
 │   │   ├── visuals.yaml          # required
-│   │   └── collisions.yaml       # required
+│   │   ├── collisions.yaml       # preset-selectable groups
+│   │   └── collision_sets.yaml   # required for named sets
 │   ├── inertials/
 │   │   └── nominal.yaml          # required; other profiles optional
 │   ├── joint/                    # required if topology.yaml has joints
@@ -178,12 +179,11 @@ The top-level keys are geometry groups. `default` is required; presets select an
 
 ## `link/collisions.yaml`
 
-Same layout as `visuals.yaml`, with two additions:
+Each group selects a collision set for each link it includes. Set names are local to the link. For example, the V2 arm uses `link2: single` in its `default` group and `link2: symp_convex_3parts` in `split_isaac`. A component without collision geometry can use `default: {}` (`sensor/b0495`). [V2 collision groups](../assets/arm/openarm_v2.0/config/link/collisions.yaml)
 
-- A link can have a **list** of collision entries, each with a `name`, as in `accessory/zed_mount`.
-- `geometry` can be a `box` instead of a mesh: `box: {x: …, y: …, z: …}` gives the full size in metres. See `body/cell` and `body/example_mobile_platform`.
+## `link/collision_sets.yaml`
 
-`default: {}` is allowed, for a component without collision geometry (`sensor/b0495`).
+The top-level keys are link keys. Each named set contains one collision entry or an ordered list of entries. Each entry specifies its `origin` relative to the link, and either `geometry.mesh` with `geometry.scale`, or `geometry.box` with its full x/y/z dimensions in metres. The optional `name` identifies a part in a multi-entry set. For example, the ZED mount’s `base_link.normal_mesh_2parts` set contains its support and shell. [ZED mount collision sets](../assets/accessory/zed_mount/config/link/collision_sets.yaml)
 
 ## `inertials/<profile>.yaml`
 
