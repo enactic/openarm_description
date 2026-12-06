@@ -50,7 +50,17 @@ limitations under the License.
       message="${'Component `%s`: unknown %s group `%s` in %s/link/%s.yaml.' % (component_name, kind, group_name, config_root, kind)}" />
     <xacro:openarm_require condition="${python.isinstance(groups[group_name], dict)}"
       message="${'Component `%s`: %s group `%s` must map link keys to geometry configurations.' % (component_name, kind, group_name)}" />
-    <xacro:property name="${out_name}" value="${groups[group_name]}" scope="parent" lazy_eval="false" />
+    <xacro:property name="selected" value="${groups[group_name]}" lazy_eval="false" />
+    <xacro:if value="${kind == 'collisions' and python.any(python.isinstance(value, str) for value in selected.values())}">
+      <xacro:property name="sets" value="${xacro.load_yaml(config_root + '/link/collision_sets.yaml')}" lazy_eval="false" />
+      <xacro:property name="missing"
+        value="${[(link, name) for link, name in selected.items() if python.isinstance(name, str) and name not in sets.get(link, dict())]}" lazy_eval="false" />
+      <xacro:openarm_require condition="${not missing}"
+        message="${'Component `%s`: unknown collision set in group `%s` (link, set): %s' % (component_name, group_name, missing)}" />
+      <xacro:property name="selected"
+        value="${dict([(link, sets[link][value] if python.isinstance(value, str) else value) for link, value in selected.items()])}" lazy_eval="false" />
+    </xacro:if>
+    <xacro:property name="${out_name}" value="${selected}" scope="parent" lazy_eval="false" />
   </xacro:macro>
 
   <xacro:macro name="openarm_describe_config_component"

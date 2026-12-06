@@ -1,0 +1,164 @@
+# Copyright 2026 Enactic, Inc.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+base_link:
+  single:
+      origin: {x: 0.0, y: 0.0, z: 0.0, roll: 0.0, pitch: -1.5707963267948966, yaw: 0.0}
+      geometry:
+        mesh: "package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/ee_base_link.stl"
+        scale: {x: 1, y: 1, z: 1}
+  normal_mesh_1part:
+      origin: {x: 0.0, y: 0.0, z: 0.0, roll: 0.0, pitch: -1.5707963267948966, yaw: 0.0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/normal_mesh_1part/ee_base_link_00_housing.stl
+        scale: {x: 1, y: 1, z: 1}
+  normal_convex_6parts:
+    - name: 00_housing0
+      origin: {x: 0.0, y: 0.0, z: 0.0, roll: 0.0, pitch: -1.5707963267948966, yaw: 0.0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/normal_convex_6parts/ee_base_link_00_housing0.stl
+        scale: {x: 1, y: 1, z: 1}
+    - name: 01_housing1
+      origin: {x: 0.0, y: 0.0, z: 0.0, roll: 0.0, pitch: -1.5707963267948966, yaw: 0.0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/normal_convex_6parts/ee_base_link_01_housing1.stl
+        scale: {x: 1, y: 1, z: 1}
+    - name: 02_housing2
+      origin: {x: 0.0, y: 0.0, z: 0.0, roll: 0.0, pitch: -1.5707963267948966, yaw: 0.0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/normal_convex_6parts/ee_base_link_02_housing2.stl
+        scale: {x: 1, y: 1, z: 1}
+    - name: 03_gusset
+      origin: {x: 0.0, y: 0.0, z: 0.0, roll: 0.0, pitch: -1.5707963267948966, yaw: 0.0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/normal_convex_6parts/ee_base_link_03_gusset.stl
+        scale: {x: 1, y: 1, z: 1}
+    - name: 04_bar
+      origin: {x: 0.0, y: 0.0, z: 0.0, roll: 0.0, pitch: -1.5707963267948966, yaw: 0.0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/normal_convex_6parts/ee_base_link_04_bar.stl
+        scale: {x: 1, y: 1, z: 1}
+    - name: 05_flange
+      origin: {x: 0.0, y: 0.0, z: 0.0, roll: 0.0, pitch: -1.5707963267948966, yaw: 0.0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/ee_base_link/normal_convex_6parts/ee_base_link_05_flange.stl
+        scale: {x: 1, y: 1, z: 1}
+
+link1:
+  single:
+      origin: {x: 0, y: 0, z: 0, roll: 0, pitch: -0, yaw: 0}
+      geometry:
+        mesh: "package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/finger_inner/finger_inner.stl"
+        scale: {x: 1, y: 1, z: 1}
+  normal_mesh_5parts:
+    - name: "00"
+      origin: {x: 0, y: 0, z: 0, roll: 0, pitch: 0, yaw: 0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/finger_inner/normal_mesh_5parts/finger_inner_00.stl
+        scale: {x: 1, y: 1, z: 1}
+    - name: "01"
+      origin: {x: 0, y: 0, z: 0, roll: 0, pitch: 0, yaw: 0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/finger_inner/normal_mesh_5parts/finger_inner_01.stl
+        scale: {x: 1, y: 1, z: 1}
+    - name: "02"
+      origin: {x: 0, y: 0, z: 0, roll: 0, pitch: 0, yaw: 0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/finger_inner/normal_mesh_5parts/finger_inner_02.stl
+        scale: {x: 1, y: 1, z: 1}
+    - name: "03"
+      origin: {x: 0, y: 0, z: 0, roll: 0, pitch: 0, yaw: 0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/finger_inner/normal_mesh_5parts/finger_inner_03.stl
+        scale: {x: 1, y: 1, z: 1}
+    - name: "04"
+      origin: {x: 0, y: 0, z: 0, roll: 0, pitch: 0, yaw: 0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/finger_inner/normal_mesh_5parts/finger_inner_04.stl
+        scale: {x: 1, y: 1, z: 1}
+  normal_mesh_4parts:
+    - name: '00'
+      origin: {x: 0, y: 0, z: 0, roll: 0, pitch: 0, yaw: 0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/finger_inner/normal_mesh_4parts/finger_inner_00.stl
+        scale: {x: 1, y: 1, z: 1}
+    - name: '01'
+      origin: {x: 0, y: 0, z: 0, roll: 0, pitch: 0, yaw: 0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/finger_inner/normal_mesh_4parts/finger_inner_01.stl
+        scale: {x: 1, y: 1, z: 1}
+    - name: '02'
+      origin: {x: 0, y: 0, z: 0, roll: 0, pitch: 0, yaw: 0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/finger_inner/normal_mesh_4parts/finger_inner_02.stl
+        scale: {x: 1, y: 1, z: 1}
+    - name: '03'
+      origin: {x: 0, y: 0, z: 0, roll: 0, pitch: 0, yaw: 0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/finger_inner/normal_mesh_4parts/finger_inner_03.stl
+        scale: {x: 1, y: 1, z: 1}
+
+link2:
+  single:
+      origin: {x: 0, y: 0, z: 0, roll: 0, pitch: -0, yaw: 0}
+      geometry:
+        mesh: "package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/finger_outer/finger_outer.stl"
+        scale: {x: 1, y: 1, z: 1}
+  normal_mesh_5parts:
+    - name: "00"
+      origin: {x: 0, y: 0, z: 0, roll: 0, pitch: 0, yaw: 0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/finger_outer/normal_mesh_5parts/finger_outer_00.stl
+        scale: {x: 1, y: 1, z: 1}
+    - name: "01"
+      origin: {x: 0, y: 0, z: 0, roll: 0, pitch: 0, yaw: 0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/finger_outer/normal_mesh_5parts/finger_outer_01.stl
+        scale: {x: 1, y: 1, z: 1}
+    - name: "02"
+      origin: {x: 0, y: 0, z: 0, roll: 0, pitch: 0, yaw: 0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/finger_outer/normal_mesh_5parts/finger_outer_02.stl
+        scale: {x: 1, y: 1, z: 1}
+    - name: "03"
+      origin: {x: 0, y: 0, z: 0, roll: 0, pitch: 0, yaw: 0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/finger_outer/normal_mesh_5parts/finger_outer_03.stl
+        scale: {x: 1, y: 1, z: 1}
+    - name: "04"
+      origin: {x: 0, y: 0, z: 0, roll: 0, pitch: 0, yaw: 0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/finger_outer/normal_mesh_5parts/finger_outer_04.stl
+        scale: {x: 1, y: 1, z: 1}
+  normal_mesh_4parts:
+    - name: '00'
+      origin: {x: 0, y: 0, z: 0, roll: 0, pitch: 0, yaw: 0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/finger_outer/normal_mesh_4parts/finger_outer_00.stl
+        scale: {x: 1, y: 1, z: 1}
+    - name: '01'
+      origin: {x: 0, y: 0, z: 0, roll: 0, pitch: 0, yaw: 0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/finger_outer/normal_mesh_4parts/finger_outer_01.stl
+        scale: {x: 1, y: 1, z: 1}
+    - name: '02'
+      origin: {x: 0, y: 0, z: 0, roll: 0, pitch: 0, yaw: 0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/finger_outer/normal_mesh_4parts/finger_outer_02.stl
+        scale: {x: 1, y: 1, z: 1}
+    - name: '03'
+      origin: {x: 0, y: 0, z: 0, roll: 0, pitch: 0, yaw: 0}
+      geometry:
+        mesh: package://openarm_description/assets/end_effector/pinch_gripper/meshes/collision/finger_outer/normal_mesh_4parts/finger_outer_03.stl
+        scale: {x: 1, y: 1, z: 1}
