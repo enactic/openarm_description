@@ -51,7 +51,7 @@ Follow the [preset instance and connection fields](../../../docs/presets.md#inst
 
 Final link names and final joint names must each be unique across instances. Xacro checks the names components declare (including folded links), emitted reference frames and their fixed joints, and the mount joints that are generated and registered; expansion fails on a duplicate. Names inside vendor macros are checked on the final URDF by the model tests. The V2 left arm, gripper and wrist camera share `openarm_left_` and use distinct local names. An arm may be used without an end effector. When `collapse_empty_end` applies, at most one eligible child can consume the terminal empty link.
 
-Place regular assemblies in the existing arm family, including when changing the gripper, camera or base. Use a new directory for a separately maintained product family or one that fits no existing family. Link a new preset's YAML in the [README preset list](../../../README.md#robot-presets). Add a new family to preset discovery in `test/test_models.py`. See [preset placement](../../../CONTRIBUTING.md#choose-the-preset-directory).
+Place regular assemblies in the existing arm family, including when changing the gripper, camera or base. Use a new directory for a separately maintained product family or one that fits no existing family. Link a new preset's YAML in the [README preset list](../../../README.md#robot-presets). See [preset placement](../../../CONTRIBUTING.md#choose-the-preset-directory).
 
 ## 7. Control: default to no change
 
