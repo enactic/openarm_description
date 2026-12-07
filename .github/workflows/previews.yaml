@@ -1,0 +1,79 @@
+# Copyright 2026 Enactic, Inc.
+# SPDX-License-Identifier: Apache-2.0
+
+name: Preview gallery
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: previews-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    container: osrf/ros:jazzy-desktop-full
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      EGL_PLATFORM: surfaceless
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: stereolabs/zed-ros2-description
+          ref: 22468247c1653d08a1e213809f3e9ce76291487d
+          path: .ci/zed_description
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+        with:
+          enable-cache: false
+      - name: Install software rendering dependencies
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends libegl-mesa0 libgl1-mesa-dri libglu1-mesa fonts-dejavu-core
+      - name: Build models and render gallery
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --paths . .ci/zed_description --cmake-args -DBUILD_TESTING=OFF
+          source install/setup.bash
+          uv run --python /usr/bin/python3 dev/render_previews.py
+          uv run --python /usr/bin/python3 dev/build_preview_gallery.py .ci/gallery
+      - name: Upload gallery for review
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: preview-gallery
+          path: .ci/gallery/
+          if-no-files-found: error
+      - name: Package Pages site
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .ci/gallery/
+
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: render
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish gallery
+        id: deployment
+        uses: actions/deploy-pages@v5

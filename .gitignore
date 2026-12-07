@@ -12,6 +12,10 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
+# Rendered documentation previews
+/assets/*/*/.preview/
+/docs/images/presets/
+
 # Generated URDFs at the repository root
 /*.urdf
 **/build/*

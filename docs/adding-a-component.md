@@ -246,6 +246,8 @@ child(1):  openarm_right_ee_base_link
 
 In RViz, check that the mounting surfaces meet, that the visual and collision geometry line up, and that the camera points the right way.
 
+To contribute, render the previews with [`dev/render_previews.py`](../dev/README.md#how-to-render-preview-images): `accessory/my_bracket` and `accessory/my_bracket/links` for the component, `example/my_bracket_demo` for the preset. Add a `README.md` to the component that embeds the published component image (see [Preview images](components.md#preview-images)), and add the preset to the [Previews](presets.md#previews) table in `docs/presets.md`.
+
 ### Step 7: Run the tests
 
 From a sourced ROS environment, at the repository root:
