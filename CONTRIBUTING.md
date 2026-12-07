@@ -18,30 +18,26 @@ If your patch adds a component or changes a model, go through the checklist belo
 
 ### Source and license
 
-Everything in this repository is distributed under the Apache License 2.0. This includes meshes and the values in configuration files.
+This project distributes its robot descriptions, meshes, and configuration data under the [Apache License 2.0](LICENSE.txt). When a vendor's ROS description package provides the model, prefer using it as an installed dependency. See [Adding a vendor model](docs/adding-a-component.md#3-a-vendor-model).
 
-- [ ] For every external input you used (meshes, URDF/Xacro, CAD, measurements, datasheet values), you know which license covers those specific files, and it allows redistribution under Apache-2.0. Required attribution and notice files are kept.
-- [ ] The pull request description names each source, its revision and its license.
-- [ ] If the maker publishes a ROS description package, the component uses the installed package rather than a copy of its files. `sensor/zed` is the example: `package.xml` depends on `zed_description`, and CI pins its commit in `.github/workflows/test.yaml`.
-- [ ] If you copied or converted files from an upstream repository, the component directory contains a script that regenerates them from that repository. The script records the repository URL and the exact commit SHA, and you have rerun it from that commit.
+- [ ] The PR identifies each external source, the revision used, and the license or permission covering the specific material, including CAD, meshes, URDF/Xacro, and data taken from measurements or datasheets.
+- [ ] The terms for any material copied or adapted into the repository permit its use and redistribution with this Apache-2.0 project. The contribution includes any required license text, attribution, notices, and statements of modification.
+- [ ] For files copied or converted from an upstream repository, I reproduced the submitted files with the import script in the component directory. The script records the upstream URL and exact commit SHA.
 
-If the license is unclear, ask in an issue before opening the pull request.
+If the terms are unclear, ask in an issue before importing or adapting the material.
 
 ### Missing data
 
 - [ ] Inertials, collision geometry, joint limits, gains and initial positions come from a source (CAD, measurement, datasheet). Values without a source are left out, not guessed.
 - [ ] Any estimated values are described in the pull request: what they are based on, and the assumptions about material, mass and reference frame.
 
-An optional group can stay empty: B0495 uses `default: {}` for collisions and `{}` for its inertials.
+For a regular preset, physical links need inertials and collision geometry. A `sensor` consisting of one rigid body may omit either or both. A rigid `accessory` may omit inertials and needs collision geometry, which can be a fitted box.
 
 ### Choose the preset directory
 
-- [ ] For your own robot or a variant, copy the closest shipped preset and edit the copy. Update a shipped preset directly when changing or correcting the published assembly itself.
-- [ ] Use `presets/example/` for an example assembly, an assembly with placeholder visuals, or while required inertia or collision data is missing. Geometry is a placeholder when its shape or dimensions were made up while adding it, for example by a coding agent, rather than taken from CAD, a drawing, a measurement or dimensions given by the requester.
-- [ ] A rigid `sensor` may go in `presets/v1/` or `presets/v2/` without inertials or collision geometry.
-- [ ] A rigid `accessory` may go there without inertials, but needs collision geometry; a simple box fitted to the part is enough.
-- [ ] Every other part needs inertials and collision geometry before it goes in `v1/` or `v2/`.
-- [ ] Put a regular assembly in the family of its arm (`v1/` or `v2/`). A different gripper, sensor or base stays in that family, as in `presets/v2/cell_bimanual.yaml`. If you create a new family directory, add it to the preset loop in `test/test_models.py`.
+- [ ] A custom variant has its own preset. Any edit to a shipped preset is intended for all users of that preset.
+- [ ] Demonstrations and assemblies with placeholder visuals or missing [required physical data](#missing-data) are under `presets/example/`. Other presets belong to the corresponding arm family. A new family directory is for a separately maintained family or an assembly that fits no existing one.
+- [ ] The [shipped-model test](test/test_models.py) expands the preset from its directory, including when this PR adds a new family.
 
 ### Mounting frames
 
@@ -50,9 +46,9 @@ An optional group can stay empty: B0495 uses `default: {}` for collisions and `{
 
 ### Control
 
-- [ ] A preset copied from another keeps its `systems` section as it was.
-- [ ] A new part is left out of `systems` unless the change is about controlling it. If it is added, its system sets `plugin: mock_components/GenericSystem` explicitly.
-- [ ] Real hardware plugins and driver parameters stay in the downstream control package, passed in through [`hardware_config`](docs/ros2-control.md#hardware-configuration). This package does not depend on drivers.
+- [ ] Any changes to `systems` in a copied preset are needed for the new assembly or its intended control behavior.
+- [ ] Each new `ros2_control` system in the preset explicitly selects `mock_components/GenericSystem` so its joint interfaces can be tested without the device or its driver.
+  For real hardware, prefer defining the system with its hardware plugin and driver parameters in the downstream control package and passing it via [`hardware_config`](docs/ros2-control.md#hardware-configuration).
 
 ### Checks
 
