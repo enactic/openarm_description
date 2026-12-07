@@ -1,0 +1,7 @@
+# Optional half-height in metres for cropped reference-frame views.
+arm/openarm_v1.0: 0.109
+arm/openarm_v2.0: 0.106
+body/v1.0: 0.134
+body/v2.0: 0.151
+body/cell: 0.18
+body/example_mobile_platform: 0.152

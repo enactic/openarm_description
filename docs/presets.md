@@ -180,7 +180,7 @@ When you copy a preset, keep its `systems` as they are. Add a new part to `syste
 
 ## `preview`
 
-`preview.view` sets the initial RViz camera for this preset.
+`preview.view` sets the initial RViz camera for this preset. The offscreen renderer uses the same viewing direction and frames the assembly to fit the image.
 
 ```yaml
 preview:
@@ -190,3 +190,27 @@ preview:
 ```
 
 `eye` and `lookat` are in `robot.root_frame`, in meters. They must differ, and the view direction cannot be vertical.
+
+## Previews
+
+Rendered by [`dev/render_previews.py`](../dev/README.md#how-to-render-preview-images) in each preset's initial pose, seen from the direction of its `preview` view.
+
+| Preview | Preset |
+| --- | --- |
+| <img src="https://enactic.github.io/openarm_description/presets/v1/default_bimanual.png" width="320" alt="v1/default_bimanual"> | `v1/default_bimanual` |
+| <img src="https://enactic.github.io/openarm_description/presets/v1/default_single.png" width="320" alt="v1/default_single"> | `v1/default_single` |
+| <img src="https://enactic.github.io/openarm_description/presets/v1/left_arm_with_parallel_link.png" width="320" alt="v1/left_arm_with_parallel_link"> | `v1/left_arm_with_parallel_link` |
+| <img src="https://enactic.github.io/openarm_description/presets/v2/cell_bimanual.png" width="320" alt="v2/cell_bimanual"> | `v2/cell_bimanual` |
+| <img src="https://enactic.github.io/openarm_description/presets/v2/default_bimanual.png" width="320" alt="v2/default_bimanual"> | `v2/default_bimanual` |
+| <img src="https://enactic.github.io/openarm_description/presets/v2/left_arm_with_pinch_gripper.png" width="320" alt="v2/left_arm_with_pinch_gripper"> | `v2/left_arm_with_pinch_gripper` |
+| <img src="https://enactic.github.io/openarm_description/presets/v2/right_arm_with_pinch_gripper.png" width="320" alt="v2/right_arm_with_pinch_gripper"> | `v2/right_arm_with_pinch_gripper` |
+
+With `emit_grasp_frame:=true`, `v2/default_bimanual` also has a `grasp_frame` on each pinch gripper (red, green, blue: x, y, z):
+
+<img src="https://enactic.github.io/openarm_description/presets/v2/default_bimanual_grasp_frame.png" width="480" alt="v2/default_bimanual with grasp frames">
+
+### Examples
+
+| Preview | Preset |
+| --- | --- |
+| <img src="https://enactic.github.io/openarm_description/presets/example/mobile_bimanual_example.png" width="320" alt="example/mobile_bimanual_example"> | `example/mobile_bimanual_example` |

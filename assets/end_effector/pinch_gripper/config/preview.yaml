@@ -13,5 +13,5 @@
 # limitations under the License.
 
 view:
-  eye: {x: 0.30, y: -0.40, z: 0.20}
+  eye: {x: 0.35714, y: -0.35714, z: 0.189998}
   lookat: {x: 0.0, y: 0.0, z: -0.06}

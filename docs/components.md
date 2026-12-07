@@ -42,6 +42,8 @@ The type also changes one default: an instance attached to a `body` without a re
 
 ```
 assets/<type>/<product>/
+├── README.md                 # optional: description and preview image, shown by GitHub
+├── .preview/preview.png        # generated locally by the preview renderer
 ├── config/
 │   ├── struct/
 │   │   ├── topology.yaml         # required
@@ -237,7 +239,11 @@ A group may set `if_sim: true`; units and the `unit` mapping are described in [r
 
 Optional standalone preview settings:
 
-- `view`: `eye` and `lookat` in meters for the initial standalone RViz camera.
+- `view`: `eye` and `lookat` in meters for the initial standalone RViz camera. The renderer uses the same viewing direction for the component overview and in each link's local axes for the link gallery. The opposite collision view rotates 180° about the link's Z axis.
 - `config`: the component `config` to use when `config:=` is not given. `sensor/zed` needs one.
 
 Presets never read it.
+
+## Preview images
+
+The component README embeds its published overview at `https://enactic.github.io/openarm_description/components/<type>/<product>/preview.png`. Link and reference-frame images use the same directory. GitHub Actions renders the images for each pull request and publishes them after merge. To preview a change locally, run [`dev/render_previews.py`](../dev/README.md#how-to-render-preview-images) with the component's `type/product`.

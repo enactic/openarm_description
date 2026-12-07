@@ -241,5 +241,5 @@ systems:
         init_pos: default
 preview:
   view:
-    eye: {x: -2.0, y: 0.0, z: 1.45}
+    eye: {x: -2.0, y: 0.0, z: 1.10}
     lookat: {x: 0.40, y: 0.0, z: 1.10}
