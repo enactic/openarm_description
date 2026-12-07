@@ -37,7 +37,7 @@ For a regular preset, physical links need inertials and collision geometry. A `s
 
 - [ ] A custom variant has its own preset. Any edit to a shipped preset is intended for all users of that preset.
 - [ ] Demonstrations and assemblies with placeholder visuals or missing [required physical data](#missing-data) are under `presets/example/`. Other presets belong to the corresponding arm family. A new family directory is for a separately maintained family or an assembly that fits no existing one.
-- [ ] The [shipped-model test](test/test_models.py) expands the preset from its directory, including when this PR adds a new family.
+- [ ] The [Robot presets list](README.md#robot-presets) links to each new preset's YAML file.
 
 ### Mounting frames
 

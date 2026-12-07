@@ -160,7 +160,7 @@ To contribute the component, also add a row for it to the [Shipped components](c
 
 ### Step 5: Mount it in a preset
 
-Copy the preset closest to the robot you want into a new file. Here we start from `v2/right_arm_with_pinch_gripper` and put the result in `presets/example/` (see [CONTRIBUTING.md](../CONTRIBUTING.md#choose-the-preset-directory) for when to use `example/` and when to use `v1/` or `v2/`):
+Copy the preset closest to the robot you want into a new file. Here we start from `v2/right_arm_with_pinch_gripper` and put the result in `presets/example/` (see [CONTRIBUTING.md](../CONTRIBUTING.md#choose-the-preset-directory) for when to use `example/` or an arm family directory):
 
 ```bash
 cd ~/ros2_ws/src/openarm_description
@@ -212,7 +212,7 @@ To contribute this preset, add `example/my_bracket_demo` to the [Examples table 
 | [`example/my_bracket_demo`](presets/example/my_bracket_demo.yaml) | V2 right arm with a wrist camera on a custom bracket |
 ```
 
-The model tests check this table against the preset files.
+The tests check that the README's Robot presets section links to every preset YAML file.
 
 The full list of preset fields is in [Robot presets](presets.md#instance-entries).
 
@@ -254,7 +254,7 @@ From a sourced ROS environment, at the repository root:
 bash test/run.sh "$(mktemp -d)"
 ```
 
-The tests expand every preset in `presets/v1/`, `presets/v2/` and `presets/example/`, and every component under the five type directories, and check that each referenced mesh exists. They also check that link and joint names are unique.
+The tests automatically discover and expand every preset matching `presets/*/*.yaml`, including presets in new groups. They also expand every component under the five type directories. For each model, they check that referenced meshes exist and that link and joint names are unique.
 
 ## 2. A part with joints
 
