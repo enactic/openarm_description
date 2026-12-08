@@ -1,0 +1,102 @@
+# Copyright 2026 Enactic, Inc.
+#
+# Licensed under the Apache License, Version 2.0 (the "License");
+# you may not use this file except in compliance with the License.
+# You may obtain a copy of the License at
+#
+#     http://www.apache.org/licenses/LICENSE-2.0
+#
+# Unless required by applicable law or agreed to in writing, software
+# distributed under the License is distributed on an "AS IS" BASIS,
+# WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+# See the License for the specific language governing permissions and
+# limitations under the License.
+
+name: Preview gallery
+on:
+  pull_request:
+  push:
+    branches: ["**"]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: previews-${{ github.ref }}
+  # Let a running deployment finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  render:
+    # A push publishes the site when the repository has GitHub Pages:
+    # main here, any branch in a fork. See dev/README.md.
+    if: >-
+      github.event_name == 'pull_request' ||
+      (github.event.repository.has_pages &&
+       (github.repository != 'enactic/openarm_description' ||
+        github.ref_name == 'main'))
+    runs-on: ubuntu-24.04
+    container: osrf/ros:jazzy-desktop-full
+    timeout-minutes: 45
+    defaults:
+      run:
+        shell: bash
+    env:
+      EGL_PLATFORM: surfaceless
+      LIBGL_ALWAYS_SOFTWARE: "1"
+      OPENBLAS_NUM_THREADS: "1"
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v7
+        with:
+          repository: stereolabs/zed-ros2-description
+          ref: 22468247c1653d08a1e213809f3e9ce76291487d
+          path: .ci/zed_description
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          enable-cache: false
+      - name: Install software rendering dependencies
+        run: |
+          apt-get update -qq
+          apt-get install -y --no-install-recommends libegl-mesa0 libgl1-mesa-dri libglu1-mesa fonts-dejavu-core
+      - name: Build models and render gallery
+        run: |
+          source /opt/ros/jazzy/setup.bash
+          colcon build --paths . .ci/zed_description --cmake-args -DBUILD_TESTING=OFF
+          source install/setup.bash
+          uv run --python /usr/bin/python3 dev/render_previews.py
+          uv run --python /usr/bin/python3 dev/build_preview_gallery.py .ci/gallery
+      - name: Upload gallery for review
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: preview-gallery
+          path: .ci/gallery/
+          if-no-files-found: error
+      - name: Package Pages site
+        if: github.event_name == 'push'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: .ci/gallery/
+
+  deploy:
+    if: github.event_name == 'push'
+    needs: render
+    # One Pages site per repository: deploy one branch at a time.
+    concurrency:
+      group: pages
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Publish gallery
+        id: deployment
+        uses: actions/deploy-pages@v5

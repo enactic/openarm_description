@@ -55,6 +55,7 @@ For a regular preset, physical links need inertials and collision geometry. A `s
 - [ ] For each new or changed mesh, [`dev/check_mesh.py`](dev/README.md#how-to-check-a-mesh) run with its URDF scale reports no `FAIL`. `WARN` lines are advisory; fix them where they matter for the part. Check an STL declared as one convex hull in `convex` mode, which treats warnings as failures. If a dimension of the part is known, pass it as `--max-span`.
 - [ ] The component expands on its own (`urdf/component.urdf.xacro component:=<type>/<product>`), and the preset expands (`urdf/openarm.urdf.xacro robot_preset:=<group>/<name>`). `check_urdf` accepts both outputs.
 - [ ] In RViz (`display_openarm.launch.py`), mounting surfaces meet, visual and collision geometry line up, and every moving joint turns the right way and stops at its limits.
+- [ ] (Optional) When the appearance changes, the pull request links the preview site of the branch. See [How to publish previews from your fork](dev/README.md#how-to-publish-previews-from-your-fork).
 - [ ] `bash test/run.sh "$(mktemp -d)"` passes.
 - [ ] `pre-commit run --all-files` passes (CI runs it).
 - [ ] The documentation in `docs/` matches the change.

@@ -180,7 +180,7 @@ When you copy a preset, keep its `systems` as they are. Add a new part to `syste
 
 ## `preview`
 
-`preview.view` sets the initial RViz camera for this preset.
+`preview.view` sets the initial RViz camera for this preset. The offscreen renderer uses the same viewing direction and frames the assembly to fit the image.
 
 ```yaml
 preview:
@@ -190,3 +190,7 @@ preview:
 ```
 
 `eye` and `lookat` are in `robot.root_frame`, in meters. They must differ, and the view direction cannot be vertical.
+
+## Previews
+
+The [preview site](../README.md#robot-presets) shows each preset in its initial pose, seen from the direction of its `preview` view. It is built from [README.md](../README.md#robot-presets) and the images rendered by [`dev/render_previews.py`](../dev/README.md#how-to-render-preview-images). Presets that README.md does not list appear under "Other presets". For `v2/default_bimanual`, it also shows the `grasp_frame` that `emit_grasp_frame:=true` adds to each pinch gripper.

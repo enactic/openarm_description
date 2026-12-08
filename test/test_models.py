@@ -28,12 +28,9 @@ PRESET_SELECTORS = {path.relative_to(PRESET_DIR).with_suffix('').as_posix()
 
 def test_documented_model_selectors():
     readme = (ROOT/'README.md').read_text()
-    _, heading, rest = readme.partition('\n## Robot presets\n')
-    assert heading, 'README.md is missing the Robot presets section'
-    section = rest.partition('\n## ')[0]
     yaml_link = r'\]\((?:\./)?presets/([^()\s#]+)\.yaml(?:#[^()\s]*)?\)'
-    linked = set(re.findall(yaml_link, section))
-    assert linked == PRESET_SELECTORS
+    for selector in re.findall(yaml_link, readme):
+        assert selector in PRESET_SELECTORS, ('README.md', selector)
 
     # The shipped examples refer to products/presets exercised by the model test.
     # The component tutorial creates its own example files during the walkthrough.

@@ -29,6 +29,8 @@ A preset is a YAML file under `presets/` that lists the components of a robot an
 | [`v1/default_single`](presets/v1/default_single.yaml) | One OpenArm 1.0 arm with a parallel-link gripper |
 | [`v1/left_arm_with_parallel_link`](presets/v1/left_arm_with_parallel_link.yaml) | Left OpenArm 1.0 arm with a parallel-link gripper |
 
+The [preview site](https://enactic.github.io/openarm_description/) shows an image of each preset and component.
+
 To describe your own robot, copy a preset to a new file in the same directory, edit it and pass its name as `robot_preset`.
 
 ### Examples
