@@ -42,6 +42,7 @@ The type also changes one default: an instance attached to a `body` without a re
 
 ```
 assets/<type>/<product>/
+├── README.md                 # optional: description, shown by GitHub and the preview site
 ├── config/
 │   ├── struct/
 │   │   ├── topology.yaml         # required
@@ -237,7 +238,11 @@ A group may set `if_sim: true`; units and the `unit` mapping are described in [r
 
 Optional standalone preview settings:
 
-- `view`: `eye` and `lookat` in meters for the initial standalone RViz camera.
+- `view`: `eye` and `lookat` in meters for the initial standalone RViz camera. The renderer uses the same viewing direction for the component overview and in each link's local axes for the link gallery. The opposite collision view rotates 180° about the link's Z axis.
 - `config`: the component `config` to use when `config:=` is not given. `sensor/zed` needs one.
 
 Presets never read it.
+
+## Preview images
+
+The [preview site](../README.md#robot-presets) has a page for each component with a `README.md`: the README, the overview image, the numbered reference frames and, for each link, its appearance and collision sets. Everything after the README is generated, so do not add images or reference-frame lists to the README. GitHub Actions renders the images for each pull request and publishes them after merge. To preview a change locally, run [`dev/render_previews.py`](../dev/README.md#how-to-render-preview-images) with the component's `type/product`.

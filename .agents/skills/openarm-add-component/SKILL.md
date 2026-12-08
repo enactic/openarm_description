@@ -32,6 +32,7 @@ For copied or derived upstream assets, keep a manual import script inside the co
 
 Use the [component file reference](../../../docs/components.md#directory-layout) for the files the device needs.
 
+- If the component is neither temporary nor a placeholder and you want it listed in the [preview gallery](../../../docs/components.md#preview-images), include a `README.md` describing how to use it.
 - Keep stable local keys such as `base_link`, `link1` and `joint1`. Use `name` for exported names and local keys for references such as `mimic.target`.
 - Place the root frame on the mounting datum. Put new mounting frames on their mating faces. When known, record the parent face's outward normal as `outward_axis` and check its sign on mirrored instances. URDF generation also works when the field is omitted. For a retained legacy or vendor datum, document its offset from the mating face ([mounting frames](../../../docs/components.md#mounting-frames)). Check mesh units, node transforms and the URDF scale together against a known dimension. Apply the unit conversion once. Author DAE geometry Z-up and explicitly declare `<up_axis>Z_UP</up_axis>`.
 - For the same device mounted on both sides, try rigid mounting poses first. For physically handed parts, use their respective variants or scope a true mirror with [`reflect.include`](../../../docs/presets.md#reflect). Inspect an asymmetric feature, positive joint motion and frame orientation on each side. Account for any reflection baked into the mesh.
@@ -71,7 +72,8 @@ Rebuild and source the workspace after adding files so the installed share conta
 
 - **Product added or changed:** expand the standalone component. Pass `config` if its adapter needs options. Check frames, mesh URIs and dimensions. For moving joints, check direction, limits and mimic motion at both ends and an intermediate position.
 - **Assembly changed:** expand the target preset and check final names, parent/child links, the installed pose, and visual/collision alignment. For a mounted camera, verify its optical axis. When reusing a product, focus on the new mounting and frame relationships.
-- **Geometry changed:** run the mesh checks in section 8 on the affected assets. Explicitly select and expand any new non-default visual or collision group.
+- **Geometry changed:** run the mesh checks in section 8 on the affected assets. Explicitly select and expand any new non-default visual or collision group. When appearance changes, render the affected targets from the repository root, e.g. `uv run --python /usr/bin/python3 dev/render_previews.py sensor/b0495 v2/default_bimanual`. See the [rendering guide](../../../dev/README.md#how-to-render-preview-images).
+- **Reference points changed:** use the component’s `/frames` target to regenerate the numbered view; the preview site lists the point numbers, so do not copy them into the README.
 - **System added:** expand with `ros2_control:=true use_fake_hardware:=false` and omit `hardware_config`. Verify the new system by name and compare inherited systems against the source preset under the same arguments. If the source preset itself needs an external profile, inspect the new system's explicit mock plugin and verify its joint bindings in mock expansion.
 - **Collision set outside the shipped groups:** select the set for its link in a temporary group and check the resulting URDF.
 - For a repository change, run the [existing model tests](../../../dev/README.md#how-to-test). Extend coverage when new generator behavior would otherwise go unchecked.
