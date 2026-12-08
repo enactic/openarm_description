@@ -38,10 +38,11 @@ cd ~/ros2_ws/src/openarm_description
 cp -r assets/accessory/zed_mount assets/accessory/my_bracket
 ```
 
-This gives you:
+Update the copied `my_bracket/README.md` with your bracket's name and mounting points. For a temporary component or placeholder, you can remove the copied README to omit its [gallery page](components.md#preview-images).
 
 ```
 assets/accessory/my_bracket/
+├── README.md                       # optional component description
 ├── config/
 │   ├── struct/topology.yaml          # the links (one, for a rigid part)
 │   ├── struct/reference_points.yaml  # named poses relative to the component's links
@@ -246,7 +247,7 @@ child(1):  openarm_right_ee_base_link
 
 In RViz, check that the mounting surfaces meet, that the visual and collision geometry line up, and that the camera points the right way.
 
-To contribute, render the previews with [`dev/render_previews.py`](../dev/README.md#how-to-render-preview-images): `accessory/my_bracket` and `accessory/my_bracket/links` for the component, `example/my_bracket_demo` for the preset. Add a `README.md` that describes the component (see [Preview images](components.md#preview-images)), and, if the preset is meant for users, add it to the [Robot presets](../README.md#robot-presets) table in `README.md`. The [preview site](presets.md#previews) shows it with its image either way. To show the images in your pull request, [publish previews from your fork](../dev/README.md#how-to-publish-previews-from-your-fork).
+To contribute, render the previews with [`dev/render_previews.py`](../dev/README.md#how-to-render-preview-images): `accessory/my_bracket` and `accessory/my_bracket/links` for the component, `example/my_bracket_demo` for the preset. If the preset is meant for users, add it to the [Robot presets](../README.md#robot-presets) table in `README.md`. The [preview site](presets.md#previews) shows the preset with its image either way. To show the images in your pull request, [publish previews from your fork](../dev/README.md#how-to-publish-previews-from-your-fork).
 
 ### Step 7: Run the tests
 
